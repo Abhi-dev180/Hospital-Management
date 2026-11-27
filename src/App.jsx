@@ -57,6 +57,9 @@ const PricingPage = lazy(() => import("./pages/stripe/PricingPage"));
 const RenewPage = lazy(() => import("./pages/stripe/RenewPage"));
 const AdminAppointments = lazy(() => import("./pages/admin/AdminAppointments"));
 const AdminAppointmentFeedback = lazy(() => import("./pages/admin/AdminAppointmentFeedback"));
+const AdminPrescriptions = lazy(() => import("./pages/admin/AdminPrescriptions"));
+const AdminCreatePrescription = lazy(() => import("./pages/admin/AdminCreatePrescription"));
+const UserPrescriptions = lazy(() => import("./pages/user/UserPrescriptions"));
 
 function AppRoutes() {
   useStripeSessionVerifier();
@@ -91,6 +94,7 @@ function AppRoutes() {
         <Route path="/dashboard/explore-hospitals" element={<UserExploreHospitals />} />
         <Route path="/dashboard/book-appointment" element={<UserBookAppointment />} />
         <Route path="/dashboard/my-appointments" element={<UserMyAppointments />} />
+        <Route path="/dashboard/prescriptions" element={<UserPrescriptions />} />
         <Route path="/user/my-appointments" element={<Navigate to="/dashboard/my-appointments" replace />} />
         <Route path="/dashboard/feedbacks" element={<UserFeedbacks />} />
 
@@ -110,6 +114,8 @@ function AppRoutes() {
         <Route path="/admin" element={<AdminOverview />} />
         <Route path="/admin/overview" element={<AdminOverview />} />
         <Route path="/admin/appointments" element={<AdminAppointments />} />
+        <Route path="/admin/prescriptions" element={<AdminPrescriptions />} />
+        <Route path="/admin/prescriptions/new" element={<AdminCreatePrescription />} />
         <Route path="/admin/calendar" element={<AdminCalendar />} />
         <Route path="/admin/timings" element={<AdminTimings />} />
         <Route path="/admin/appointment-feedback" element={<AdminAppointmentFeedback />} />

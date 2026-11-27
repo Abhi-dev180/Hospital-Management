@@ -4,7 +4,8 @@ import { useState, useEffect, useRef } from 'react';
 import {
   LayoutDashboard, Video, ClipboardCheck, Users,
   FlaskConical, ShieldCheck, Building2, CalendarCheck, Calendar,
-  Mail, Star, Clock, DollarSign, Stethoscope, ChevronLeft, ChevronRight
+  Mail, Star, Clock, DollarSign, Stethoscope, ChevronLeft, ChevronRight,
+  FileText
 } from 'lucide-react';
 import useSuperAdminBadges from '../hooks/useSuperAdminBadges';
 import useAdminBadges from '../hooks/useAdminBadges';
@@ -27,6 +28,7 @@ const ROLE_TABS = {
   admin: [
     { name: 'Overview', to: '/admin', icon: LayoutDashboard },
     { name: 'Appointments', to: '/admin/appointments', badge: 'appointments', icon: CalendarCheck },
+    { name: 'Prescriptions', to: '/admin/prescriptions', icon: FileText },
     { name: 'Lab Bookings', to: '/admin/appointments?tab=lab', icon: FlaskConical },
     { name: 'Refunds & Settlements', to: '/admin/appointments?tab=refunds', icon: DollarSign },
     { name: 'Calendar', to: '/admin/calendar', icon: Calendar },
@@ -38,6 +40,7 @@ const ROLE_TABS = {
     { name: 'Lab Catalog', to: '/dashboard/services', icon: FlaskConical },
     { name: 'Book Consult', to: '/dashboard/book-appointment', icon: Stethoscope },
     { name: 'Appointments', to: '/dashboard/my-appointments', icon: CalendarCheck },
+    { name: 'Prescriptions', to: '/dashboard/prescriptions', icon: FileText },
     { name: 'Lab Bookings', to: '/dashboard/my-appointments?tab=lab', icon: FlaskConical },
     { name: 'Refunds & Settlements', to: '/dashboard/my-appointments?tab=refunds', icon: DollarSign },
     { name: 'Explore Hospitals', to: '/dashboard/explore-hospitals', icon: Building2 },

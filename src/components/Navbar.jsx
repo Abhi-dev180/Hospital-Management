@@ -118,7 +118,7 @@ export default function Navbar() {
   const scrollNav = (direction) => {
     if (!navScrollRef.current) return;
     navScrollRef.current.scrollBy({
-      left: direction === 'left' ? -240 : 240,
+      left: direction === 'left' ? -200 : 200,
       behavior: 'smooth'
     });
   };
@@ -126,7 +126,7 @@ export default function Navbar() {
   const scrollPublic = (direction) => {
     if (!publicScrollRef.current) return;
     publicScrollRef.current.scrollBy({
-      left: direction === 'left' ? -240 : 240,
+      left: direction === 'left' ? -200 : 200,
       behavior: 'smooth'
     });
   };
@@ -193,6 +193,7 @@ export default function Navbar() {
       return [
         { name: 'Overview', to: '/admin', icon: LayoutDashboard },
         { name: 'Appointments', to: '/admin/appointments', badge: 'appointments', icon: CalendarCheck },
+        { name: 'Prescriptions', to: '/admin/prescriptions', icon: ClipboardCheck },
         { name: 'Lab Bookings', to: '/admin/appointments?tab=lab', icon: FlaskConical },
         { name: 'Refunds & Settlements', to: '/admin/appointments?tab=refunds', icon: DollarSign },
         { name: 'Calendar', to: '/admin/calendar', icon: Calendar },
@@ -206,6 +207,7 @@ export default function Navbar() {
       { name: 'Lab Catalog', to: '/dashboard/services', icon: FlaskConical },
       { name: 'Book Consult', to: '/dashboard/book-appointment', icon: Stethoscope },
       { name: 'Appointments', to: '/dashboard/my-appointments', icon: CalendarCheck },
+      { name: 'Prescriptions', to: '/dashboard/prescriptions', icon: ClipboardCheck },
       { name: 'Lab Bookings', to: '/dashboard/my-appointments?tab=lab', icon: FlaskConical },
       { name: 'Refunds & Settlements', to: '/dashboard/my-appointments?tab=refunds', icon: DollarSign },
       { name: 'Explore Hospitals', to: '/dashboard/explore-hospitals', icon: Building2 },

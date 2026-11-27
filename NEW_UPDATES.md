@@ -9,17 +9,17 @@
 
 ## MODULE 1: DIGITAL EMR AND E-PRESCRIPTIONS (DAYS 1 TO 10)
 
-- [ ] Day 1: Schema Setup and Navigation Structure
+- [x] Day 1: Schema Setup and Navigation Structure
   - Backend: Create Supabase SQL tables for `prescriptions`, `prescription_items`, and `patient_medical_history` with foreign keys referencing `appointment_id`, `doctor_id`, `patient_id`, and `hospital_id`.
   - Frontend: Set up `src/pages/prescriptions/` directory, register prescription routes in `App.jsx`, and add the "Prescriptions" tab to `AdminLayout.jsx` and `DashboardTabs.jsx`.
   - Daily Outcome: Database tables ready, and navigation links visible in both admin and patient portals.
 
-- [ ] Day 2: Basic Prescription Form and Creation Endpoint
+- [x] Day 2: Basic Prescription Form and Creation Endpoint
   - Backend: Implement `POST /api/prescriptions` with validation middleware to insert prescription metadata (vitals, clinical diagnosis, notes).
   - Frontend: Build doctor prescription creation layout (`AdminCreatePrescription.jsx`) featuring patient summary card (name, age, gender, appointment details) and input fields for vitals and diagnosis.
   - Daily Outcome: Doctor can fill in clinical notes and vitals, and successfully submit them to the database.
 
-- [ ] Day 3: Dynamic Medicine Repeater and Medication Search
+- [x] Day 3: Dynamic Medicine Repeater and Medication Search
   - Backend: Implement `GET /api/prescriptions/medicines/search` endpoint to provide autocompletion for common drug names, forms, and standard strengths.
   - Frontend: Build dynamic medicine repeater table (`PrescriptionMedicineTable.jsx`) allowing doctors to add/remove rows with fields: Drug Name, Dosage, Frequency (1-0-1, etc.), Duration (days), and Food Timing.
   - Daily Outcome: Doctor can dynamically add multiple medications with search suggestions in the prescription form.
