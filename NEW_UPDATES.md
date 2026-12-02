@@ -24,17 +24,17 @@
   - Frontend: Build dynamic medicine repeater table (`PrescriptionMedicineTable.jsx`) allowing doctors to add/remove rows with fields: Drug Name, Dosage, Frequency (1-0-1, etc.), Duration (days), and Food Timing.
   - Daily Outcome: Doctor can dynamically add multiple medications with search suggestions in the prescription form.
 
-- [ ] Day 4: PDF Template Generation and In-App Preview
+- [x] Day 4: PDF Template Generation and In-App Preview
   - Backend: Build `services/prescriptionPdfService.js` using `pdfkit` to generate official branded prescription PDF layout (hospital header, doctor details, patient metadata, structured Rx table, doctor sign-off).
   - Frontend: Build `PrescriptionPreviewModal.jsx` displaying live visual preview of the generated prescription layout with a print shortcut before final submission.
   - Daily Outcome: Doctor can preview the rendered prescription document on screen prior to saving.
 
-- [ ] Day 5: Patient Prescription History and List View
+- [x] Day 5: Patient Prescription History and List View
   - Backend: Implement `GET /api/prescriptions/patient/:patientId` with JWT user authorization checks to return all historical prescriptions for a given patient.
   - Frontend: Build patient prescription history screen (`UserPrescriptions.jsx`) inside the patient portal, displaying past consultation cards with date, doctor name, department, and diagnosis.
   - Daily Outcome: Patients can view a complete list of all previous prescriptions issued to them.
 
-- [ ] Day 6: Prescription PDF Download API and Action Button
+- [x] Day 6: Prescription PDF Download API and Action Button
   - Backend: Implement `GET /api/prescriptions/:id/download` returning a direct binary PDF stream with headers `Content-Type: application/pdf` and `Content-Disposition: attachment`.
   - Frontend: Add a "Download PDF" button on prescription cards in both doctor and patient dashboards with loading state and toast feedback.
   - Daily Outcome: Both doctors and patients can download the official prescription PDF with one click.

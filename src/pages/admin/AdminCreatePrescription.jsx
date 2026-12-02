@@ -9,12 +9,14 @@ import {
   Save,
   CheckCircle,
   ArrowLeft,
-  Loader2
+  Loader2,
+  Eye
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import AdminLayout from './AdminLayout';
 import DashboardTabs from '../../components/DashboardTabs';
 import PrescriptionMedicineTable from '../../components/prescriptions/PrescriptionMedicineTable';
+import PrescriptionPreviewModal from '../../components/prescriptions/PrescriptionPreviewModal';
 import API_URL from '../../config/api';
 
 export default function AdminCreatePrescription() {
@@ -23,6 +25,7 @@ export default function AdminCreatePrescription() {
   const appointmentId = searchParams.get('appointmentId') || '';
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [loadingAppointment, setLoadingAppointment] = useState(false);
+  const [showPreviewModal, setShowPreviewModal] = useState(false);
 
   const [formData, setFormData] = useState({
     appointmentId,
@@ -346,35 +349,67 @@ export default function AdminCreatePrescription() {
           />
 
           {/* Form Actions */}
-          <div className="flex items-center justify-end gap-3 pt-4">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4">
             <button
               type="button"
               disabled={isSubmitting}
-              onClick={() => navigate('/admin/prescriptions')}
-              className="px-5 py-2.5 rounded-xl border border-gray-200 text-gray-600 text-sm font-medium hover:bg-gray-50 transition"
+              onClick={() => {
+                if (!formData.patientName || !formData.patientName.trim()) {
+                  toast.error('Please enter patient name to preview prescription');
+                  return;
+                }
+                setShowPreviewModal(true);
+              }}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-blue-200 bg-blue-50/70 hover:bg-blue-100/80 text-blue-700 font-semibold text-sm transition cursor-pointer shadow-2xs"
             >
-              Cancel
+              <Eye className="w-4 h-4" />
+              Preview Prescription (PDF)
             </button>
-            <button
-              type="button"
-              disabled={isSubmitting}
-              onClick={(e) => handleSubmit(e, 'Draft')}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium text-sm transition"
-            >
-              {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-              Save Draft
-            </button>
-            <button
-              type="button"
-              disabled={isSubmitting}
-              onClick={(e) => handleSubmit(e, 'Finalized')}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm transition shadow-md shadow-blue-500/20"
-            >
-              {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle className="w-4 h-4" />}
-              Finalize & Issue
-            </button>
+
+            <div className="flex items-center gap-2.5 w-full sm:w-auto justify-end">
+              <button
+                type="button"
+                disabled={isSubmitting}
+                onClick={() => navigate('/admin/prescriptions')}
+                className="px-4 py-2.5 rounded-xl border border-gray-200 text-gray-600 text-sm font-medium hover:bg-gray-50 transition cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={isSubmitting}
+                onClick={(e) => handleSubmit(e, 'Draft')}
+                className="inline-flex items-center gap-2 px-4.5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium text-sm transition cursor-pointer"
+              >
+                {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                Save Draft
+              </button>
+              <button
+                type="button"
+                disabled={isSubmitting}
+                onClick={(e) => handleSubmit(e, 'Finalized')}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm transition shadow-md shadow-blue-500/20 cursor-pointer"
+              >
+                {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle className="w-4 h-4" />}
+                Finalize & Issue
+              </button>
+            </div>
           </div>
         </form>
+
+        {/* Prescription Live PDF Preview Modal (Day 4) */}
+        <PrescriptionPreviewModal
+          isOpen={showPreviewModal}
+          onClose={() => setShowPreviewModal(false)}
+          prescriptionData={{
+            ...formData,
+            items: medicines
+          }}
+          onConfirmFinalize={() => {
+            const fakeEvent = { preventDefault: () => {} };
+            handleSubmit(fakeEvent, 'Finalized');
+          }}
+        />
       </div>
     </AdminLayout>
   );

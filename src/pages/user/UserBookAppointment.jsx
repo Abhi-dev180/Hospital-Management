@@ -31,6 +31,7 @@ export default function UserBookAppointment() {
           ? "Order NABL certified diagnostic blood tests & health checkup packages with free home collection."
           : "Schedule your doctor consultation with real-time slot booking and instant confirmation."
       }
+
       user={user}
     >
       <DashboardTabs role="user" />

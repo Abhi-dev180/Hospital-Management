@@ -16,6 +16,7 @@ import {
   AlertCircle,
   Loader2
 } from 'lucide-react';
+import toast from 'react-hot-toast';
 import AdminLayout from './AdminLayout';
 import DashboardTabs from '../../components/DashboardTabs';
 import API_URL from '../../config/api';
@@ -26,6 +27,7 @@ export default function AdminPrescriptions() {
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [prescriptions, setPrescriptions] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [downloadingId, setDownloadingId] = useState(null);
 
   useEffect(() => {
     const storedUser = localStorage.getItem('user');
@@ -60,6 +62,35 @@ export default function AdminPrescriptions() {
   useEffect(() => {
     fetchPrescriptions();
   }, [statusFilter]);
+
+  const handleDownloadPdf = async (prescriptionId) => {
+    const token = localStorage.getItem('token');
+    if (!token) {
+      toast.error('Please login again to download');
+      return;
+    }
+    setDownloadingId(prescriptionId);
+    try {
+      const res = await fetch(`${API_URL}/api/prescriptions/${prescriptionId}/download`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      if (!res.ok) throw new Error('Failed to download prescription PDF');
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Prescription-${prescriptionId}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      toast.success('Prescription PDF downloaded');
+    } catch (err) {
+      toast.error(err.message || 'Could not download prescription PDF');
+    } finally {
+      setDownloadingId(null);
+    }
+  };
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
@@ -185,6 +216,22 @@ export default function AdminPrescriptions() {
                   <p className="text-gray-400 text-[11px]">
                     Created: {new Date(rx.createdAt).toLocaleDateString()}
                   </p>
+                </div>
+
+                <div className="pt-2 border-t border-gray-100 flex items-center justify-end">
+                  <button
+                    type="button"
+                    onClick={() => handleDownloadPdf(rx.id)}
+                    disabled={downloadingId === rx.id}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-xs font-medium transition shadow-sm"
+                  >
+                    {downloadingId === rx.id ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <Download className="w-3.5 h-3.5" />
+                    )}
+                    Download PDF
+                  </button>
                 </div>
               </div>
             ))}
