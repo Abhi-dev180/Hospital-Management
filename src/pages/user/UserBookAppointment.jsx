@@ -41,4 +41,4 @@ export default function UserBookAppointment() {
       </div>
     </DashboardLayout>
   );
-}
+} 

@@ -14,7 +14,10 @@ import {
   CheckCircle,
   Clock,
   AlertCircle,
-  Loader2
+  Loader2,
+  Lock,
+  Mail,
+  Edit3
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import AdminLayout from './AdminLayout';
@@ -27,7 +30,11 @@ export default function AdminPrescriptions() {
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [prescriptions, setPrescriptions] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [appointments, setAppointments] = useState([]);
+  const [apptDateFilter, setApptDateFilter] = useState(() => new Date().toISOString().split('T')[0]);
   const [downloadingId, setDownloadingId] = useState(null);
+  const [finalizingId, setFinalizingId] = useState(null);
+  const [resendingId, setResendingId] = useState(null);
 
   useEffect(() => {
     const storedUser = localStorage.getItem('user');
@@ -63,6 +70,20 @@ export default function AdminPrescriptions() {
     fetchPrescriptions();
   }, [statusFilter]);
 
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+    fetch(`${API_URL}/api/appointments`, {
+      headers: { Authorization: `Bearer ${token}` }
+    })
+      .then((r) => r.json())
+      .then((data) => {
+        const list = Array.isArray(data) ? data : data.appointments || [];
+        setAppointments(list.filter((a) => a.status !== 'Cancelled'));
+      })
+      .catch(() => {});
+  }, []);
+
   const handleDownloadPdf = async (prescriptionId) => {
     const token = localStorage.getItem('token');
     if (!token) {
@@ -89,6 +110,54 @@ export default function AdminPrescriptions() {
       toast.error(err.message || 'Could not download prescription PDF');
     } finally {
       setDownloadingId(null);
+    }
+  };
+
+  const handleFinalize = async (prescriptionId) => {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+    setFinalizingId(prescriptionId);
+    try {
+      const res = await fetch(`${API_URL}/api/prescriptions/${prescriptionId}/finalize`, {
+        method: 'PATCH',
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Failed to finalize prescription');
+      setPrescriptions((prev) =>
+        prev.map((p) => (p.id === prescriptionId ? { ...p, ...data.prescription } : p))
+      );
+      toast.success('Prescription finalized and locked');
+    } catch (err) {
+      toast.error(err.message || 'Could not finalize prescription');
+    } finally {
+      setFinalizingId(null);
+    }
+  };
+
+  const handleResendEmail = async (prescriptionId) => {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+    setResendingId(prescriptionId);
+    try {
+      const res = await fetch(`${API_URL}/api/prescriptions/${prescriptionId}/resend-email`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Failed to resend email');
+      setPrescriptions((prev) =>
+        prev.map((p) =>
+          p.id === prescriptionId
+            ? { ...p, emailStatus: data.emailStatus, emailSentAt: data.emailSentAt }
+            : p
+        )
+      );
+      toast.success(data.message || 'Prescription email sent');
+    } catch (err) {
+      toast.error(err.message || 'Could not resend email');
+    } finally {
+      setResendingId(null);
     }
   };
 
@@ -122,6 +191,76 @@ export default function AdminPrescriptions() {
             <Plus className="w-4 h-4" />
             Issue New Prescription
           </Link>
+        </div>
+
+        {/* Booked Appointments & Consultations Quick-Select */}
+        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 className="text-base font-bold text-gray-900">Booked Appointments & Consultations</h2>
+              <p className="text-xs text-gray-500">
+                Select a booked patient to issue a prescription directly without re-entering details.
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <input
+                type="date"
+                value={apptDateFilter}
+                onChange={(e) => setApptDateFilter(e.target.value)}
+                className="px-3 py-1.5 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+              {apptDateFilter && (
+                <button
+                  type="button"
+                  onClick={() => setApptDateFilter('')}
+                  className="px-2.5 py-1.5 text-xs font-medium text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-lg transition"
+                >
+                  All Dates
+                </button>
+              )}
+            </div>
+          </div>
+
+          {(() => {
+            const filteredAppts = apptDateFilter
+              ? appointments.filter((a) => a.date === apptDateFilter)
+              : appointments;
+            if (filteredAppts.length === 0) {
+              return (
+                <p className="text-xs text-gray-400 py-3 text-center bg-gray-50 rounded-xl">
+                  No booked appointments found{apptDateFilter ? ` for ${apptDateFilter}` : ''}.
+                </p>
+              );
+            }
+            return (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-64 overflow-y-auto pr-1">
+                {filteredAppts.map((appt) => (
+                  <div
+                    key={appt.id}
+                    className="p-3.5 rounded-xl border border-gray-100 bg-gray-50/60 flex items-center justify-between gap-3"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-gray-900 truncate">
+                        {appt.patientName || 'Patient'}
+                      </p>
+                      <p className="text-xs text-gray-500 truncate">
+                        {appt.date} {appt.time ? `• ${appt.time}` : ''}
+                      </p>
+                      <p className="text-[11px] text-gray-400 truncate">
+                        {appt.doctorName ? `Dr. ${appt.doctorName}` : appt.serviceName || 'Consultation'}
+                      </p>
+                    </div>
+                    <Link
+                      to={`/admin/prescriptions/new?appointmentId=${appt.id}&patientId=${appt.userId || ''}&patientName=${encodeURIComponent(appt.patientName || '')}&patientEmail=${encodeURIComponent(appt.email || '')}&doctorName=${encodeURIComponent(appt.doctorName || '')}`}
+                      className="shrink-0 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium transition"
+                    >
+                      Write Rx
+                    </Link>
+                  </div>
+                ))}
+              </div>
+            );
+          })()}
         </div>
 
         {/* Filter & Search Bar */}
@@ -216,9 +355,72 @@ export default function AdminPrescriptions() {
                   <p className="text-gray-400 text-[11px]">
                     Created: {new Date(rx.createdAt).toLocaleDateString()}
                   </p>
+                  {rx.status === 'Finalized' && (
+                    <div className="flex items-center gap-1.5 pt-1">
+                      <span
+                        className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+                          rx.emailStatus === 'Sent'
+                            ? 'bg-emerald-50 text-emerald-700'
+                            : rx.emailStatus === 'Failed'
+                            ? 'bg-red-50 text-red-700'
+                            : 'bg-gray-100 text-gray-600'
+                        }`}
+                      >
+                        <Mail className="w-3 h-3" />
+                        Email: {rx.emailStatus || 'Pending'}
+                      </span>
+                    </div>
+                  )}
                 </div>
 
-                <div className="pt-2 border-t border-gray-100 flex items-center justify-end">
+                <div className="pt-2 border-t border-gray-100 flex flex-wrap items-center justify-end gap-2">
+                  {rx.status !== 'Finalized' ? (
+                    <>
+                      <Link
+                        to={`/admin/prescriptions/new?edit=${rx.id}`}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-medium transition"
+                      >
+                        <Edit3 className="w-3.5 h-3.5" />
+                        Edit Draft
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => handleFinalize(rx.id)}
+                        disabled={finalizingId === rx.id}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-xs font-medium transition"
+                      >
+                        {finalizingId === rx.id ? (
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        ) : (
+                          <Lock className="w-3.5 h-3.5" />
+                        )}
+                        Finalize
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <Link
+                        to={`/admin/prescriptions/new?edit=${rx.id}`}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-medium transition"
+                      >
+                        <Edit3 className="w-3.5 h-3.5" />
+                        Edit
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => handleResendEmail(rx.id)}
+                        disabled={resendingId === rx.id}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 disabled:opacity-60 text-indigo-700 text-xs font-medium transition"
+                      >
+                        {resendingId === rx.id ? (
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        ) : (
+                          <Mail className="w-3.5 h-3.5" />
+                        )}
+                        Resend Email
+                      </button>
+                    </>
+                  )}
                   <button
                     type="button"
                     onClick={() => handleDownloadPdf(rx.id)}

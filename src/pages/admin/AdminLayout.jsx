@@ -5,7 +5,7 @@ import { Building2 } from 'lucide-react';
 import DashboardLayout from '../../components/DashboardLayout';
 import API_URL from '../../config/api';
 
-export default function AdminLayout() {
+export default function AdminLayout({ children }) {
   const location = useLocation();
   const user = JSON.parse(localStorage.getItem('user')) || {};
   const hospitalName = user?.hospital || user?.name || 'Your Hospital';
@@ -63,7 +63,7 @@ export default function AdminLayout() {
 
         {/* Dynamic Route Content */}
         <div className="w-full">
-          <Outlet />
+          {children || <Outlet />}
         </div>
 
       </div>

@@ -31,8 +31,10 @@ import {
   CreditCard,
   ShieldAlert
 } from 'lucide-react';
+
 import toast from 'react-hot-toast';
 import API_URL from '../../config/api';
+import MedicalHistoryUploader from '../../components/MedicalHistoryUploader';
 import DashboardLayout from '../../components/DashboardLayout';
 import DashboardTabs from '../../components/DashboardTabs';
 import SlotSelector from '../../components/SlotSelector';
@@ -493,17 +495,15 @@ export default function UserDashboard() {
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className={`rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden mb-8 text-white ${
-              isNextLab
+            className={`rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden mb-8 text-white ${isNextLab
                 ? 'bg-gradient-to-r from-rose-950 via-slate-900 to-indigo-950 border border-rose-800/30'
                 : 'bg-gradient-to-r from-medical-dark via-slate-900 to-medical-blue'
-            }`}
+              }`}
           >
             <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-2 max-w-xl">
-                <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold ${
-                  isNextLab ? 'bg-rose-500/20 text-rose-300' : 'bg-teal-400/20 text-teal-300'
-                }`}>
+                <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold ${isNextLab ? 'bg-rose-500/20 text-rose-300' : 'bg-teal-400/20 text-teal-300'
+                  }`}>
                   {isNextLab ? <TestTube className="w-3.5 h-3.5" /> : <Sparkles className="w-3.5 h-3.5" />}
                   <span>{isNextLab ? 'Next Scheduled Lab Test' : 'Next Doctor Consultation'}</span>
                 </div>
@@ -547,11 +547,10 @@ export default function UserDashboard() {
                 </button>
                 <button
                   onClick={() => navigate(nextUrl)}
-                  className={`px-5 py-2.5 rounded-xl font-bold text-xs shadow-lg transition inline-flex items-center gap-1.5 ${
-                    isNextLab
+                  className={`px-5 py-2.5 rounded-xl font-bold text-xs shadow-lg transition inline-flex items-center gap-1.5 ${isNextLab
                       ? 'bg-rose-500 hover:bg-rose-400 text-white'
                       : 'bg-teal-400 hover:bg-teal-300 text-slate-950'
-                  }`}
+                    }`}
                 >
                   <Calendar className="w-3.5 h-3.5" />
                   View in Schedule
@@ -821,8 +820,8 @@ export default function UserDashboard() {
                   appointmentFilter === 'lab'
                     ? '/dashboard/my-appointments?tab=lab'
                     : appointmentFilter === 'doctor'
-                    ? '/dashboard/my-appointments?tab=doctor'
-                    : '/dashboard/my-appointments'
+                      ? '/dashboard/my-appointments?tab=doctor'
+                      : '/dashboard/my-appointments'
                 }
                 className="text-xs font-semibold text-medical-blue hover:underline shrink-0"
               >
@@ -835,22 +834,20 @@ export default function UserDashboard() {
               <button
                 type="button"
                 onClick={() => { setAppointmentFilter('all'); setPage(1); }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                  appointmentFilter === 'all'
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${appointmentFilter === 'all'
                     ? 'bg-white text-slate-950 shadow-xs scale-[1.01]'
                     : 'text-slate-600 hover:text-slate-900'
-                }`}
+                  }`}
               >
                 All ({appointments.length})
               </button>
               <button
                 type="button"
                 onClick={() => { setAppointmentFilter('doctor'); setPage(1); }}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                  appointmentFilter === 'doctor'
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${appointmentFilter === 'doctor'
                     ? 'bg-blue-600 text-white shadow-xs scale-[1.01]'
                     : 'text-slate-600 hover:text-slate-900'
-                }`}
+                  }`}
               >
                 <Stethoscope className="w-3 h-3" />
                 <span>Doctor ({doctorAppointments.length})</span>
@@ -858,11 +855,10 @@ export default function UserDashboard() {
               <button
                 type="button"
                 onClick={() => { setAppointmentFilter('lab'); setPage(1); }}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                  appointmentFilter === 'lab'
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${appointmentFilter === 'lab'
                     ? 'bg-rose-600 text-white shadow-xs scale-[1.01]'
                     : 'text-slate-600 hover:text-slate-900'
-                }`}
+                  }`}
               >
                 <TestTube className="w-3 h-3" />
                 <span>Lab Tests ({labAppointments.length})</span>
@@ -910,11 +906,10 @@ export default function UserDashboard() {
                       key={app.id}
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
-                      className={`p-4 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
-                        isLabTest
+                      className={`p-4 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${isLabTest
                           ? 'border-rose-100 bg-rose-50/20 hover:bg-white hover:border-rose-300 hover:shadow-md'
                           : 'border-slate-200/80 bg-slate-50/40 hover:bg-white hover:shadow-md'
-                      }`}
+                        }`}
                     >
                       <div className="space-y-1 flex-1">
                         <div className="flex items-center gap-2 flex-wrap">
@@ -942,15 +937,14 @@ export default function UserDashboard() {
                             </span>
                           )}
                           <span
-                            className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
-                              app.status === 'Pending'
+                            className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${app.status === 'Pending'
                                 ? 'bg-yellow-100 text-yellow-800'
                                 : app.status === 'Completed'
-                                ? 'bg-green-100 text-green-800'
-                                : app.status === 'Cancelled'
-                                ? 'bg-red-100 text-red-800'
-                                : 'bg-blue-100 text-blue-800'
-                            }`}
+                                  ? 'bg-green-100 text-green-800'
+                                  : app.status === 'Cancelled'
+                                    ? 'bg-red-100 text-red-800'
+                                    : 'bg-blue-100 text-blue-800'
+                              }`}
                           >
                             {app.status}
                           </span>
@@ -1119,11 +1113,10 @@ export default function UserDashboard() {
                         )}
                       </div>
 
-                      <span className={`inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
-                        app.refundStatus === 'Refunded' || netRefund > 0
+                      <span className={`inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full ${app.refundStatus === 'Refunded' || netRefund > 0
                           ? 'bg-emerald-100 text-emerald-800'
                           : 'bg-slate-200 text-slate-700'
-                      }`}>
+                        }`}>
                         <CheckCircle2 className="w-3 h-3" />
                         {app.refundStatus || (netRefund > 0 ? 'Refunded' : 'No Refund')}
                       </span>
@@ -1254,6 +1247,9 @@ export default function UserDashboard() {
         bookingDetails={paymentBookingDetails}
         onPaymentSuccess={handlePaymentSuccess}
       />
+      <div className="mt-6">
+        <MedicalHistoryUploader />
+      </div>
     </DashboardLayout>
   );
 }

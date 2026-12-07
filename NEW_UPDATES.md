@@ -39,17 +39,17 @@
   - Frontend: Add a "Download PDF" button on prescription cards in both doctor and patient dashboards with loading state and toast feedback.
   - Daily Outcome: Both doctors and patients can download the official prescription PDF with one click.
 
-- [ ] Day 7: External Past Medical Records Upload
+- [x] Day 7: External Past Medical Records Upload
   - Backend: Implement `POST /api/medical-records/upload` using `multer` and Cloudinary to store external documents (past discharge summaries, X-rays, external test sheets).
   - Frontend: Build file uploader component (`MedicalHistoryUploader.jsx`) in user profile with drag-and-drop support, file type validation (PDF/JPG/PNG), and upload progress bar.
   - Daily Outcome: Patients can upload and maintain external health records in their medical history.
 
-- [ ] Day 8: Prescription Drafts and Finalization Lock
+- [x] Day 8: Prescription Drafts and Finalization Lock
   - Backend: Implement `PUT /api/prescriptions/:id` for updating draft prescriptions and `PATCH /api/prescriptions/:id/finalize` to permanently lock records against tampering.
   - Frontend: Add status indicators (`Draft`, `Finalized`) and conditionally toggle between editable form and read-only view in the doctor management screen.
   - Daily Outcome: Prescriptions cannot be modified once marked as Finalized by the attending doctor.
 
-- [ ] Day 9: Automated Email Notification with PDF Attachment
+- [x] Day 9: Automated Email Notification with PDF Attachment
   - Backend: Integrate `services/emailService.js` to automatically dispatch an email containing the generated prescription PDF attachment when prescription status changes to Finalized.
   - Frontend: Display email delivery status badge in the doctor prescription dashboard and provide a "Resend Email" button.
   - Daily Outcome: Patients receive their prescription PDF directly in their email inbox upon completion of consultation.

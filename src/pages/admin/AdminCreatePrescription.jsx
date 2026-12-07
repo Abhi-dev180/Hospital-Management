@@ -22,6 +22,8 @@ import API_URL from '../../config/api';
 export default function AdminCreatePrescription() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const editId = searchParams.get('edit');
+  const [isLocked, setIsLocked] = useState(false);
   const appointmentId = searchParams.get('appointmentId') || '';
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [loadingAppointment, setLoadingAppointment] = useState(false);
@@ -109,6 +111,55 @@ export default function AdminCreatePrescription() {
     });
   };
 
+  useEffect(() => {
+    if (editId) return;
+    const apptId = searchParams.get('appointmentId');
+    const pId = searchParams.get('patientId');
+    const pName = searchParams.get('patientName');
+    const pEmail = searchParams.get('patientEmail');
+    const dName = searchParams.get('doctorName');
+    if (apptId || pId || pName || pEmail || dName) {
+      setFormData((prev) => ({
+        ...prev,
+        ...(apptId ? { appointmentId: apptId } : {}),
+        ...(pId ? { patientId: pId } : {}),
+        ...(pName ? { patientName: pName } : {}),
+        ...(pEmail ? { patientEmail: pEmail } : {}),
+        ...(dName ? { doctorName: dName } : {})
+      }));
+    }
+  }, [editId, searchParams]);
+
+  useEffect(() => {
+    if (!editId) return;
+    const token = localStorage.getItem('token');
+    fetch(`${API_URL}/api/prescriptions/${editId}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {}
+    })
+      .then((r) => r.json())
+      .then((data) => {
+        const rx = data.prescription || data;
+        if (rx && rx.id) {
+          setFormData((prev) => ({
+            ...prev,
+            patientId: rx.patientId || '',
+            patientName: rx.patientName || '',
+            patientAge: rx.patientAge || '',
+            patientGender: rx.patientGender || 'Male',
+            doctorName: rx.doctorName || prev.doctorName,
+            diagnosis: rx.diagnosis || '',
+            clinicalNotes: rx.clinicalNotes || rx.notes || ''
+          }));
+          if (Array.isArray(data.items) && data.items.length > 0) {
+            setMedicines(data.items);
+          } else if (Array.isArray(rx.items) && rx.items.length > 0) {
+            setMedicines(rx.items);
+          }
+        }
+      })
+      .catch(() => {});
+  }, [editId]);
+
   const handleSubmit = async (e, saveStatus = 'Draft') => {
     e.preventDefault();
     if (!formData.patientName || !formData.patientName.trim()) {
@@ -125,8 +176,11 @@ export default function AdminCreatePrescription() {
         items: medicines
       };
 
-      const res = await fetch(`${API_URL}/api/prescriptions`, {
-        method: 'POST',
+      const url = editId
+        ? `${API_URL}/api/prescriptions/${editId}`
+        : `${API_URL}/api/prescriptions`;
+      const res = await fetch(url, {
+        method: editId ? 'PUT' : 'POST',
         headers: {
           'Content-Type': 'application/json',
           ...(token ? { Authorization: `Bearer ${token}` } : {})
@@ -138,6 +192,13 @@ export default function AdminCreatePrescription() {
 
       if (!res.ok) {
         throw new Error(data.message || 'Failed to save prescription');
+      }
+
+      if (editId && saveStatus === 'Finalized') {
+        await fetch(`${API_URL}/api/prescriptions/${editId}/finalize`, {
+          method: 'PATCH',
+          headers: token ? { Authorization: `Bearer ${token}` } : {}
+        });
       }
 
       toast.success(
