@@ -59,6 +59,8 @@ const AdminAppointments = lazy(() => import("./pages/admin/AdminAppointments"));
 const AdminAppointmentFeedback = lazy(() => import("./pages/admin/AdminAppointmentFeedback"));
 const AdminPrescriptions = lazy(() => import("./pages/admin/AdminPrescriptions"));
 const AdminCreatePrescription = lazy(() => import("./pages/admin/AdminCreatePrescription"));
+const AdminLabShell = lazy(() => import("./pages/lab/AdminLabShell"));
+const AdminLabCatalog = lazy(() => import("./pages/lab/AdminLabCatalog"));
 const UserPrescriptions = lazy(() => import("./pages/user/UserPrescriptions"));
 
 function AppRoutes() {
@@ -116,6 +118,8 @@ function AppRoutes() {
         <Route path="/admin/appointments" element={<AdminAppointments />} />
         <Route path="/admin/prescriptions" element={<AdminPrescriptions />} />
         <Route path="/admin/prescriptions/new" element={<AdminCreatePrescription />} />
+        <Route path="/admin/lab" element={<AdminLabCatalog />} />
+        <Route path="/admin/lab/shell" element={<AdminLabShell />} />
         <Route path="/admin/calendar" element={<AdminCalendar />} />
         <Route path="/admin/timings" element={<AdminTimings />} />
         <Route path="/admin/appointment-feedback" element={<AdminAppointmentFeedback />} />

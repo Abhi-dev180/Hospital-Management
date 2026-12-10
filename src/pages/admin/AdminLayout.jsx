@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react';
-import { Outlet, useLocation } from 'react-router-dom';
-import { Building2 } from 'lucide-react';
+import { Outlet, useLocation, Link } from 'react-router-dom';
+import { Building2, FlaskConical } from 'lucide-react';
 import DashboardLayout from '../../components/DashboardLayout';
 import API_URL from '../../config/api';
 
@@ -58,6 +58,13 @@ export default function AdminLayout({ children }) {
                 Manage appointments, timings, calls, and patient feedback.
               </p>
             </div>
+            <Link
+              to="/admin/lab"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition border border-white/20 shrink-0"
+            >
+              <FlaskConical className="w-4 h-4" />
+              Lab Management
+            </Link>
           </div>
         )}
 

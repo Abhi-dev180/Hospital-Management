@@ -54,7 +54,7 @@
   - Frontend: Display email delivery status badge in the doctor prescription dashboard and provide a "Resend Email" button.
   - Daily Outcome: Patients receive their prescription PDF directly in their email inbox upon completion of consultation.
 
-- [ ] Day 10: EMR Module Testing, Mobile Optimization, and Polish
+- [x] Day 10: EMR Module Testing, Mobile Optimization, and Polish
   - Backend: Write integration tests for prescription CRUD lifecycle, verify Supabase Row Level Security (RLS) rules, and optimize database queries.
   - Frontend: Audit mobile and tablet responsiveness of prescription forms and tables, verify error boundaries, and add empty state illustrations.
   - Daily Outcome: Module 1 is fully tested, mobile-ready, and operational.
@@ -63,12 +63,12 @@
 
 ## MODULE 2: DIAGNOSTIC LAB REPORT SYSTEM (DAYS 11 TO 20)
 
-- [ ] Day 11: Lab Test Catalog Schema and Navigation Shell
+- [x] Day 11: Lab Test Catalog Schema and Navigation Shell
   - Backend: Create Supabase SQL tables for `lab_categories`, `lab_tests`, `lab_orders`, and `lab_test_results` with columns for normal reference ranges (min, max, units).
   - Frontend: Create `src/pages/lab/` and `src/components/lab/` directory structure, and add "Lab Management" link in `AdminLayout.jsx`.
-  - Daily Outcome: Database schema deployed and lab navigation tab accessible in admin portal.
+  - Daily Outcome: Database schema deployed and lab navigation tab accessible in admin portal. 
 
-- [ ] Day 12: Lab Test Catalog CRUD and Admin Management UI
+- [x] Day 12: Lab Test Catalog CRUD and Admin Management UI
   - Backend: Implement endpoints: `GET /api/lab-tests`, `POST /api/lab-tests`, `PUT /api/lab-tests/:id`, and `DELETE /api/lab-tests/:id` with hospital admin authentication.
   - Frontend: Build Admin Lab Catalog table (`AdminLabCatalog.jsx`) displaying test name, category, turnaround time, sample type, and price with Add/Edit modals.
   - Daily Outcome: Hospital admins can create, update, and manage diagnostic test packages and pricing.
