@@ -321,10 +321,38 @@ function BookTab({ hospitals, presetHospitalId, onManage }) {
     if (!payload || !payload.date || payload.date === activeDate) fetchBookedSlots();
   });
 
+  const [liveLabTests, setLiveLabTests] = useState(POPULAR_LAB_TESTS);
+
+  useEffect(() => {
+    let active = true;
+    fetch(`${API_URL}/api/lab-tests`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!active || !data) return;
+        const list = Array.isArray(data) ? data : data.tests || [];
+        if (list.length > 0) {
+          const normalized = list
+            .filter((t) => t.isActive !== false)
+            .map((t) => ({
+              id: t.id,
+              name: t.name,
+              category: t.category || 'Diagnostic',
+              price: Number(t.price) || 499,
+              originalPrice: Math.round((Number(t.price) || 499) * 1.3),
+              turnaroundTime: t.turnaroundTime || '24 Hours',
+              sampleType: t.sampleType || 'Blood'
+            }));
+          if (normalized.length > 0) setLiveLabTests(normalized);
+        }
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
+
   // Selected Lab Test details
   const selectedLabObj = useMemo(() => {
-    return POPULAR_LAB_TESTS.find((t) => t.name === labForm.labTestName) || POPULAR_LAB_TESTS[0];
-  }, [labForm.labTestName]);
+    return liveLabTests.find((t) => t.name === labForm.labTestName) || liveLabTests[0] || POPULAR_LAB_TESTS[0];
+  }, [labForm.labTestName, liveLabTests]);
 
   const currentLabPrice = customLabPrice || selectedLabObj.price || 499;
 
@@ -475,6 +503,34 @@ function BookTab({ hospitals, presetHospitalId, onManage }) {
       const data = await res.json();
       if (!res.ok) return toast.error(data.message || 'Could not book appointment');
       const savedAppt = data.appointment || data;
+
+      if (finalPayload.appointmentType === 'Lab Test') {
+        const isHome = String(finalPayload.sampleType || '').toLowerCase().includes('home');
+        fetch(`${API_URL}/api/lab-orders`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(token ? { Authorization: `Bearer ${token}` } : {})
+          },
+          body: JSON.stringify({
+            patientName: finalPayload.patientName,
+            patientEmail: finalPayload.email,
+            patientPhone: finalPayload.patientPhone,
+            hospitalId: finalPayload.hospitalId,
+            hospitalName: hospitals.find((h) => String(h.id) === String(finalPayload.hospitalId))?.name || '',
+            collectionType: isHome ? 'Home Collection' : 'Hospital Visit',
+            homeAddress: isHome ? (finalPayload.address || '') : '',
+            scheduledDate: finalPayload.date,
+            scheduledTime: finalPayload.time,
+            totalAmount: finalPayload.paymentAmount,
+            paymentStatus: finalPayload.paymentStatus,
+            paymentId: finalPayload.paymentId,
+            paymentMethod: finalPayload.paymentMethod,
+            testIds: selectedLabObj?.id ? [selectedLabObj.id] : []
+          })
+        }).catch(() => {});
+      }
+
       setConfirmedAppointment(savedAppt);
       setDone(true);
       toast.success('🎉 Appointment confirmed & Single-Page PDF Tax Invoice emailed!');
@@ -1065,13 +1121,13 @@ function BookTab({ hospitals, presetHospitalId, onManage }) {
                   value={labForm.labTestName}
                   onChange={(e) => {
                     const testName = e.target.value;
-                    const found = POPULAR_LAB_TESTS.find((t) => t.name === testName);
+                    const found = liveLabTests.find((t) => t.name === testName);
                     setLabForm((f) => ({ ...f, labTestName: testName }));
                     if (found) setCustomLabPrice(found.price);
                   }}
                   className="portal-input font-medium"
                 >
-                  {POPULAR_LAB_TESTS.map((t) => (
+                  {liveLabTests.map((t) => (
                     <option key={t.id} value={t.name}>
                       {t.name} — ₹{t.price} ({t.category})
                     </option>

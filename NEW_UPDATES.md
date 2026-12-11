@@ -73,7 +73,7 @@
   - Frontend: Build Admin Lab Catalog table (`AdminLabCatalog.jsx`) displaying test name, category, turnaround time, sample type, and price with Add/Edit modals.
   - Daily Outcome: Hospital admins can create, update, and manage diagnostic test packages and pricing.
 
-- [ ] Day 13: Lab Booking Integration into User Appointment Flow
+- [x] Day 13: Lab Booking Integration into User Appointment Flow
   - Backend: Implement `POST /api/lab-orders` endpoint handling sample collection choice (Home Collection vs Hospital Visit) and linking with existing payment flow.
   - Frontend: Update `UserBookAppointment.jsx` lab test mode to fetch live test catalog from backend and collect home address details when home collection is selected.
   - Daily Outcome: Patients can select diagnostic tests from the live catalog and book them with payment integration.

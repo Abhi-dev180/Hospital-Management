@@ -414,7 +414,7 @@ export default function Navbar() {
                   <div
                     ref={publicScrollRef}
                     onWheel={handlePublicWheel}
-                    className="flex items-center gap-1.5 lg:gap-2 overflow-x-auto no-scrollbar overscroll-x-contain scroll-smooth whitespace-nowrap py-1 px-1 flex-1 min-w-0 justify-end"
+                    className="flex items-center gap-1.5 lg:gap-2 overflow-x-auto overscroll-x-contain scroll-smooth whitespace-nowrap py-1 px-1 flex-1 min-w-0 justify-end"
                   >
                     {publicLinks.map((link) => {
                       if (link.cta) {
@@ -500,7 +500,7 @@ export default function Navbar() {
                     <div
                       ref={navScrollRef}
                       onWheel={handleNavWheel}
-                      className="flex items-center gap-1 lg:gap-1.5 overflow-x-auto no-scrollbar overscroll-x-contain scroll-smooth whitespace-nowrap py-1 px-1 flex-1 min-w-0"
+                      className="flex items-center gap-1 lg:gap-1.5 overflow-x-auto overscroll-x-contain scroll-smooth whitespace-nowrap py-1 px-1 flex-1 min-w-0"
                     >
                       {dashboardLinks.map((link) => {
                         const active = isTabActive(link.to);
