@@ -168,7 +168,7 @@ export default function UserServices() {
   const handleBookSubmit = (e) => {
     e.preventDefault();
 
-    if (!bookForm.hospitalId || !bookForm.date || !bookForm.time || !bookForm.patientName || !bookForm.patientPhone || !bookForm.petName) {
+    if (!bookForm.hospitalId || !bookForm.date || !bookForm.time || !bookForm.patientName || !bookForm.patientPhone) {
       return toast.error('Please fill all required booking fields');
     }
 

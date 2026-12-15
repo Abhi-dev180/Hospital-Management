@@ -41,6 +41,7 @@ import toast from 'react-hot-toast';
 import API_URL from '../../config/api';
 import DashboardLayout from '../../components/DashboardLayout';
 import DashboardTabs from '../../components/DashboardTabs';
+import UserLabOrdersList from '../../components/lab/UserLabOrdersList';
 import Pagination from '../../components/Pagination';
 import SlotSelector from '../../components/SlotSelector';
 import AppointmentFeedbackModal from '../../components/portal/AppointmentFeedbackModal';
@@ -589,6 +590,12 @@ export default function UserMyAppointmentsList() {
             </button>
           </div>
         </div>
+
+        {activeTab === 'lab' && (
+          <div className="mb-6">
+            <UserLabOrdersList />
+          </div>
+        )}
 
         {/* ─── Appointments List ─────────────────────────────────── */}
         {loading ? (

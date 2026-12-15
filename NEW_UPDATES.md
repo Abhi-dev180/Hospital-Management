@@ -78,12 +78,12 @@
   - Frontend: Update `UserBookAppointment.jsx` lab test mode to fetch live test catalog from backend and collect home address details when home collection is selected.
   - Daily Outcome: Patients can select diagnostic tests from the live catalog and book them with payment integration.
 
-- [ ] Day 14: Lab Orders Workbench for Staff and User Order List
+- [x] Day 14: Lab Orders Workbench for Staff and User Order List
   - Backend: Implement `GET /api/lab-orders/admin` with filters (`hospital_id`, `status`, `search`) and `GET /api/lab-orders/my-orders` for patient access.
   - Frontend: Build Lab Orders Workbench (`AdminLabOrders.jsx`) for lab technicians to view incoming sample requests, and create order list view in patient dashboard.
-  - Daily Outcome: Lab staff can view all pending tests, and patients can track their placed lab bookings.
+  - Daily Outcome: Lab s taff can view all pending tests, and patients can track their placed lab bookings.
 
-- [ ] Day 15: Sample Collection Tracking and Status Stepper
+- [x] Day 15: Sample Collection Tracking and Status Stepper
   - Backend: Implement `PATCH /api/lab-orders/:id/status` to transition orders through: `Order Placed` -> `Sample Collected` -> `In Analysis` -> `Report Ready` -> `Delivered`.
   - Frontend: Build visual 5-stage status stepper component (`LabStatusTracker.jsx`) with quick-action buttons for technicians to advance order status.
   - Daily Outcome: Technicians can update sample tracking state with one click, reflected immediately on the patient screen.

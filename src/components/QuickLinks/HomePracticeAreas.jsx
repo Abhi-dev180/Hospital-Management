@@ -71,6 +71,7 @@ export default function HomePracticeAreas() {
                       loop
                       muted
                       playsInline
+                      preload="none"
                       className="w-full h-full object-cover opacity-90 group-hover:scale-110 transition-transform duration-700"
                     >
                       <source src={area.video} type="video/mp4" />

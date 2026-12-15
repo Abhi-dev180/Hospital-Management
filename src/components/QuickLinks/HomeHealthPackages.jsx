@@ -82,6 +82,7 @@ export default function HomeHealthPackages() {
                 loop
                 muted
                 playsInline
+                preload="none"
                 className="w-full h-full object-cover"
               >
                 <source src={homeTopVideo} type="video/mp4" />

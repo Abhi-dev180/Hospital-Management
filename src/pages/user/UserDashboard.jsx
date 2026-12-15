@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo } from 'react';
+import UserLabOrdersList from '../../components/lab/UserLabOrdersList';
 import { useNavigate, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -1247,7 +1248,8 @@ export default function UserDashboard() {
         bookingDetails={paymentBookingDetails}
         onPaymentSuccess={handlePaymentSuccess}
       />
-      <div className="mt-6">
+      <div className="mt-6 space-y-6">
+        <UserLabOrdersList />
         <MedicalHistoryUploader />
       </div>
     </DashboardLayout>

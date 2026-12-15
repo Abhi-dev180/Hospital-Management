@@ -1,14 +1,16 @@
+import { lazy, Suspense } from 'react';
 import HomeHero from '../../components/QuickLinks/HomeHero';
 import HomeStats from '../../components/QuickLinks/HomeStats';
-import HomeDoctorsCarousel from '../../components/QuickLinks/HomeDoctorsCarousel';
-import HMSIntegrationAnimation from '../../components/QuickLinks/HMSIntegrationAnimation';
-import HomePracticeAreas from '../../components/QuickLinks/HomePracticeAreas';
-import HomeHospitalLocator from '../../components/QuickLinks/HomeHospitalLocator';
-import HomeLabCatalogue from '../../components/QuickLinks/HomeLabCatalogue';
-import HomeHealthPackages from '../../components/QuickLinks/HomeHealthPackages';
-import HomeTestimonials from '../../components/QuickLinks/HomeTestimonials';
-import PublicFeedbackForm from '../../components/portal/PublicFeedbackForm';
-import HomeFAQ from '../../components/QuickLinks/HomeFAQ';
+
+const HomeDoctorsCarousel = lazy(() => import('../../components/QuickLinks/HomeDoctorsCarousel'));
+const HMSIntegrationAnimation = lazy(() => import('../../components/QuickLinks/HMSIntegrationAnimation'));
+const HomePracticeAreas = lazy(() => import('../../components/QuickLinks/HomePracticeAreas'));
+const HomeHospitalLocator = lazy(() => import('../../components/QuickLinks/HomeHospitalLocator'));
+const HomeLabCatalogue = lazy(() => import('../../components/QuickLinks/HomeLabCatalogue'));
+const HomeHealthPackages = lazy(() => import('../../components/QuickLinks/HomeHealthPackages'));
+const HomeTestimonials = lazy(() => import('../../components/QuickLinks/HomeTestimonials'));
+const PublicFeedbackForm = lazy(() => import('../../components/portal/PublicFeedbackForm'));
+const HomeFAQ = lazy(() => import('../../components/QuickLinks/HomeFAQ'));
 
 export default function Home() {
   return (
