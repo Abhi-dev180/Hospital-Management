@@ -58,13 +58,22 @@ export default function AdminLayout({ children }) {
                 Manage appointments, timings, calls, and patient feedback.
               </p>
             </div>
-            <Link
-              to="/admin/lab"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition border border-white/20 shrink-0"
-            >
-              <FlaskConical className="w-4 h-4" />
-              Lab Management
-            </Link>
+            <div className="flex items-center gap-2 shrink-0">
+              <Link
+                to="/admin/lab"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition border border-white/20 shrink-0"
+              >
+                <FlaskConical className="w-4 h-4" />
+                Lab Management
+              </Link>
+              <Link
+                to="/admin/lab-orders"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-500/80 hover:bg-indigo-500 text-white text-xs font-semibold transition border border-white/20 shrink-0"
+              >
+                <FlaskConical className="w-4 h-4" />
+                Lab Orders
+              </Link>
+            </div>
           </div>
         )}
 

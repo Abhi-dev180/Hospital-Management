@@ -56,7 +56,7 @@ export default function Navbar() {
   // ─── Scroll shadow ──────────────────────────────────────────
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 15);
+      setScrolled(window.scrollY > 15);  
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
@@ -194,6 +194,8 @@ export default function Navbar() {
         { name: 'Overview', to: '/admin', icon: LayoutDashboard },
         { name: 'Appointments', to: '/admin/appointments', badge: 'appointments', icon: CalendarCheck },
         { name: 'Prescriptions', to: '/admin/prescriptions', icon: ClipboardCheck },
+        { name: 'Lab Catalog', to: '/admin/lab', icon: Building2 },
+        { name: 'Lab Orders', to: '/admin/lab-orders', icon: ClipboardCheck },
         { name: 'Lab Bookings', to: '/admin/appointments?tab=lab', icon: FlaskConical },
         { name: 'Refunds & Settlements', to: '/admin/appointments?tab=refunds', icon: DollarSign },
         { name: 'Calendar', to: '/admin/calendar', icon: Calendar },
@@ -414,7 +416,7 @@ export default function Navbar() {
                   <div
                     ref={publicScrollRef}
                     onWheel={handlePublicWheel}
-                    className="flex items-center gap-1.5 lg:gap-2 overflow-x-auto overscroll-x-contain scroll-smooth whitespace-nowrap py-1 px-1 flex-1 min-w-0 justify-end"
+                    className="flex items-center gap-1.5 lg:gap-2 overflow-x-auto overscroll-x-contain whitespace-nowrap py-1 px-1 flex-1 min-w-0"
                   >
                     {publicLinks.map((link) => {
                       if (link.cta) {
@@ -500,7 +502,7 @@ export default function Navbar() {
                     <div
                       ref={navScrollRef}
                       onWheel={handleNavWheel}
-                      className="flex items-center gap-1 lg:gap-1.5 overflow-x-auto overscroll-x-contain scroll-smooth whitespace-nowrap py-1 px-1 flex-1 min-w-0"
+                      className="flex items-center gap-1 lg:gap-1.5 overflow-x-auto overscroll-x-contain whitespace-nowrap py-1 px-1 flex-1 min-w-0"
                     >
                       {dashboardLinks.map((link) => {
                         const active = isTabActive(link.to);
@@ -582,7 +584,7 @@ export default function Navbar() {
                   className="ml-2 inline-flex items-center gap-1.5 justify-center px-4.5 py-2 rounded-xl shadow-xs text-xs lg:text-sm font-semibold text-white bg-slate-900 hover:bg-blue-900 transition-all hover:scale-[1.02] active:scale-95 shrink-0"
                 >
                   <LogIn className="w-3.5 h-3.5" />
-                  <span>Login</span>
+                  <span>Login/Signup</span>
                 </Link>
               )}
             </nav>
@@ -769,7 +771,7 @@ export default function Navbar() {
                           className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-slate-900 hover:bg-blue-900 transition-all shadow-xs"
                         >
                           <LogIn className="w-4 h-4" />
-                          <span>Login to Portal</span>
+                          <span>Login/Signup</span>
                         </Link>
                       ) : (
                         <button

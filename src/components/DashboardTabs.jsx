@@ -29,6 +29,8 @@ const ROLE_TABS = {
     { name: 'Overview', to: '/admin', icon: LayoutDashboard },
     { name: 'Appointments', to: '/admin/appointments', badge: 'appointments', icon: CalendarCheck },
     { name: 'Prescriptions', to: '/admin/prescriptions', icon: FileText },
+    { name: 'Lab Catalog', to: '/admin/lab', icon: FileText },
+    { name: 'Lab Orders', to: '/admin/lab-orders', icon: FileText },
     { name: 'Lab Bookings', to: '/admin/appointments?tab=lab', icon: FlaskConical },
     { name: 'Refunds & Settlements', to: '/admin/appointments?tab=refunds', icon: DollarSign },
     { name: 'Calendar', to: '/admin/calendar', icon: Calendar },

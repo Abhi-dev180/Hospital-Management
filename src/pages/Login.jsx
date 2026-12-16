@@ -9,7 +9,8 @@ import PlanExpiredModal from '../components/PlanExpiredModal';
 
 export default function Login() {
   // Login-only page. Hospital onboarding happens through the demo → registration funnel.
-  const isLogin = true;
+  const [isLogin, setIsLogin] = useState(true);
+  const [selectedRole, setSelectedRole] = useState('user');
   const [showNoticeModal, setShowNoticeModal] = useState(false);
   const [expiredModalUser, setExpiredModalUser] = useState(null);
   const [showPassword, setShowPassword] = useState(false);
@@ -215,93 +216,55 @@ export default function Login() {
             </button>
           </div>
 
-          {/* ─── Fast Demo Quick-Fill Credentials ───────────────────── */}
-          <div className="mb-5 space-y-2">
-            {/* Super Admin */}
-            <div className="p-2.5 sm:p-3 rounded-xl border border-blue-100/90 bg-blue-50/60 hover:bg-blue-50 transition">
-              <div className="flex items-center justify-between gap-2 mb-1">
-                <div className="flex items-center gap-1.5 min-w-0">
-                  <span className="w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>
-                  <h3 className="font-bold text-[11px] sm:text-xs text-medical-dark uppercase tracking-wider truncate">Super Admin</h3>
-                </div>
+          {/* ─── Role Selector & Sign-up Prompt ─────────────────────── */}
+          <div className="mb-4">
+            <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">
+              Login As
+            </label>
+            <div className="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl">
+              {[
+                { key: 'user', label: 'Patient' },
+                { key: 'admin', label: 'Hospital Admin' },
+                { key: 'superadmin', label: 'Super Admin' }
+              ].map((r) => (
                 <button
+                  key={r.key}
                   type="button"
-                  onClick={() => {
-                    setFormData({
-                      name: '',
-                      email: 'abhi@yopmail.com',
-                      mobile: '',
-                      password: 'Avinash@99',
-                    });
-                    toast.success('Super Admin credentials filled');
-                  }}
-                  className="text-[10.5px] sm:text-xs font-bold text-medical-blue hover:text-medical-dark bg-white px-2.5 py-1 rounded-lg border border-blue-200 shadow-2xs transition cursor-pointer shrink-0 active:scale-95"
+                  onClick={() => setSelectedRole(r.key)}
+                  className={`py-1.5 px-2 rounded-lg text-xs font-bold transition cursor-pointer ${
+                    selectedRole === r.key
+                      ? 'bg-white text-medical-blue shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
                 >
-                  Fill login
+                  {r.label}
                 </button>
-              </div>
-              <div className="flex flex-col xs:flex-row xs:items-center justify-between gap-0.5 xs:gap-2 text-[10.5px] sm:text-xs text-gray-600">
-                <p className="truncate">Email: <span className="font-semibold text-slate-800">abhi@yopmail.com</span></p>
-                <p className="shrink-0">Pass: <span className="font-semibold text-slate-800">Avinash@99</span></p>
-              </div>
+              ))}
             </div>
-
-            {/* Hospital Admin */}
-            <div className="p-2.5 sm:p-3 rounded-xl border border-emerald-100/90 bg-emerald-50/60 hover:bg-emerald-50 transition">
-              <div className="flex items-center justify-between gap-2 mb-1">
-                <div className="flex items-center gap-1.5 min-w-0">
-                  <span className="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
-                  <h3 className="font-bold text-[11px] sm:text-xs text-medical-dark uppercase tracking-wider truncate">Hospital Admin</h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setFormData({
-                      name: '',
-                      email: 'aditiverma@yopmail.com',
-                      mobile: '',
-                      password: 'Aditi@99',
-                    });
-                    toast.success('Hospital Admin credentials filled');
-                  }}
-                  className="text-[10.5px] sm:text-xs font-bold text-emerald-700 hover:text-emerald-900 bg-white px-2.5 py-1 rounded-lg border border-emerald-200 shadow-2xs transition cursor-pointer shrink-0 active:scale-95"
-                >
-                  Fill login
-                </button>
-              </div>
-              <div className="flex flex-col xs:flex-row xs:items-center justify-between gap-0.5 xs:gap-2 text-[10.5px] sm:text-xs text-gray-600">
-                <p className="truncate">Email: <span className="font-semibold text-slate-800">aditiverma@yopmail.com</span></p>
-                <p className="shrink-0">Pass: <span className="font-semibold text-slate-800">Aditi@99</span></p>
-              </div>
-            </div>
-
-            {/* Patient / User */}
-            <div className="p-2.5 sm:p-3 rounded-xl border border-amber-100/90 bg-amber-50/60 hover:bg-amber-50 transition">
-              <div className="flex items-center justify-between gap-2 mb-1">
-                <div className="flex items-center gap-1.5 min-w-0">
-                  <span className="w-2 h-2 rounded-full bg-amber-600 shrink-0"></span>
-                  <h3 className="font-bold text-[11px] sm:text-xs text-medical-dark uppercase tracking-wider truncate">Patient / User</h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setFormData({
-                      name: '',
-                      email: 'user@yopmail.com',
-                      mobile: '',
-                      password: 'User@123',
-                    });
-                    toast.success('Patient credentials filled');
-                  }}
-                  className="text-[10.5px] sm:text-xs font-bold text-amber-800 hover:text-amber-950 bg-white px-2.5 py-1 rounded-lg border border-amber-200 shadow-2xs transition cursor-pointer shrink-0 active:scale-95"
-                >
-                  Fill login
-                </button>
-              </div>
-              <div className="flex flex-col xs:flex-row xs:items-center justify-between gap-0.5 xs:gap-2 text-[10.5px] sm:text-xs text-gray-600">
-                <p className="truncate">Email: <span className="font-semibold text-slate-800">user@yopmail.com</span></p>
-                <p className="shrink-0">Pass: <span className="font-semibold text-slate-800">User@123</span></p>
-              </div>
+            <div className="mt-2 text-center text-[11px] text-slate-500">
+              {selectedRole === 'admin' ? (
+                <>
+                  Hospital not registered?{' '}
+                  <Link to="/book-demo" className="font-bold text-medical-blue hover:underline">
+                    Book a Demo / Register Hospital
+                  </Link>
+                </>
+              ) : selectedRole === 'user' ? (
+                <>
+                  Not registered yet?{' '}
+                  <button
+                    type="button"
+                    onClick={() => setIsLogin(false)}
+                    className="font-bold text-medical-blue hover:underline cursor-pointer"
+                  >
+                    Sign up as Patient
+                  </button>
+                </>
+              ) : (
+                <span className="text-slate-400">
+                  Single Super Admin account — registration not required.
+                </span>
+              )}
             </div>
           </div>
 

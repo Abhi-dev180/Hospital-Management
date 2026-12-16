@@ -88,11 +88,7 @@
   - Frontend: Build visual 5-stage status stepper component (`LabStatusTracker.jsx`) with quick-action buttons for technicians to advance order status.
   - Daily Outcome: Technicians can update sample tracking state with one click, reflected immediately on the patient screen.
 
-- [ ] Day 16: Parameter Results Entry and Out-of-Range Highlighting
-  - Backend: Implement `POST /api/lab-orders/:id/results` endpoint to accept array of test parameters and automatically calculate `is_abnormal` flag based on reference ranges.
-  - Frontend: Build Lab Result Entry form (`AdminLabResultEntry.jsx`) that automatically flags and visually highlights entered values in red if they exceed normal limits.
-  - Daily Outcome: Technicians can key in lab values with automatic detection of abnormal patient health metrics.
-
+-                                                                       
 - [ ] Day 17: Official Lab Report PDF Generation and In-App Viewer
   - Backend: Build `services/labReportPdfService.js` with `pdfkit` to generate official diagnostic report containing lab accreditation header, parameter comparison table, and pathologist sign-off.
   - Frontend: Build `LabReportPreviewModal.jsx` displaying the generated PDF report with direct print and download controls.
