@@ -50,6 +50,7 @@ export default function Footer() {
               <li><Link to="/hospitals" className="hover:text-cyan-400 transition-colors flex items-center gap-1"><span>›</span> Hospitals Network</Link></li>
               <li><Link to="/contact" className="hover:text-cyan-400 transition-colors flex items-center gap-1"><span>›</span> Contact Us</Link></li>
               <li><Link to="/appointment" className="hover:text-cyan-400 transition-colors flex items-center gap-1"><span>›</span> Book Appointment</Link></li>
+              <li><Link to="/login?role=superadmin" className="hover:text-cyan-400 transition-colors flex items-center gap-1"><span>›</span> Super Admin Login</Link></li>
             </ul>
           </motion.div>
 
@@ -103,10 +104,17 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-3 border-t border-gray-700/80 text-center md:flex md:justify-between md:items-center text-xs md:text-sm text-gray-400">
-          <p>&copy; {currentYear} Medpark Hospital. All Rights Reserved.</p>
+          <p>
+            &copy; {currentYear}{' '}
+            <Link to="/login?role=superadmin" className="hover:text-white transition-colors font-semibold">
+              Medpark Hospital
+            </Link>
+            . All Rights Reserved.
+          </p>
           <div className="flex justify-center space-x-6 mt-2 md:mt-0">
             <Link to="/contact" className="hover:text-white transition-colors">Privacy Policy</Link>
             <Link to="/contact" className="hover:text-white transition-colors">Terms of Service</Link>
+            {/* <Link to="/login?role=superadmin" className="hover:text-white transition-colors">Super Admin Login</Link> */}
           </div>
         </div>
       </div>
