@@ -1,11 +1,12 @@
 import { useEffect, useState, useCallback } from 'react';
-import { FlaskConical, Search, RefreshCw, Home, Building2, Clock, CheckCircle2, ClipboardEdit } from 'lucide-react';
+import { FlaskConical, Search, RefreshCw, Home, Building2, Clock, CheckCircle2, ClipboardEdit, FileText } from 'lucide-react';
 import toast from 'react-hot-toast';
 import AdminLayout from '../admin/AdminLayout';
 import DashboardTabs from '../../components/DashboardTabs';
 import API_URL from '../../config/api';
 import LabStatusTracker from '../../components/lab/LabStatusTracker';
 import AdminLabResultEntry from '../../components/lab/AdminLabResultEntry';
+import LabReportPreviewModal from '../../components/lab/LabReportPreviewModal';
 
 const STATUS_OPTIONS = ['ALL', 'Order Placed', 'Sample Collected', 'In Analysis', 'Report Ready', 'Delivered'];
 
@@ -16,6 +17,7 @@ export default function AdminLabOrders() {
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [updatingId, setUpdatingId] = useState(null);
   const [selectedOrderForResults, setSelectedOrderForResults] = useState(null);
+  const [selectedOrderForReport, setSelectedOrderForReport] = useState(null);
 
   const handleAdvanceStatus = async (orderId, nextStatus) => {
     setUpdatingId(orderId);
@@ -189,14 +191,24 @@ export default function AdminLabOrders() {
                         />
                       </td>
                       <td className="py-3 px-3 whitespace-nowrap">
-                        <button
-                          type="button"
-                          onClick={() => setSelectedOrderForResults(order)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition cursor-pointer"
-                        >
-                          <ClipboardEdit className="w-3.5 h-3.5" />
-                          Enter Results
-                        </button>
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedOrderForResults(order)}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition cursor-pointer"
+                          >
+                            <ClipboardEdit className="w-3.5 h-3.5" />
+                            Enter Results
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setSelectedOrderForReport(order)}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-bold transition cursor-pointer"
+                          >
+                            <FileText className="w-3.5 h-3.5" />
+                            View PDF
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ))}
@@ -212,6 +224,13 @@ export default function AdminLabOrders() {
           order={selectedOrderForResults}
           onClose={() => setSelectedOrderForResults(null)}
           onSaved={() => fetchOrders()}
+        />
+      )}
+
+      {selectedOrderForReport && (
+        <LabReportPreviewModal
+          order={selectedOrderForReport}
+          onClose={() => setSelectedOrderForReport(null)}
         />
       )}
     </AdminLayout>

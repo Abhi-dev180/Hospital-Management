@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
-import { FlaskConical, Home, Building2, Clock } from 'lucide-react';
+import { FlaskConical, Home, Building2, Clock, FileText } from 'lucide-react';
 import API_URL from '../../config/api';
 import LabStatusTracker from './LabStatusTracker';
+import LabReportPreviewModal from './LabReportPreviewModal';
 
 export default function UserLabOrdersList() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [selectedReportOrder, setSelectedReportOrder] = useState(null);
 
   useEffect(() => {
     let active = true;
@@ -86,9 +88,26 @@ export default function UserLabOrdersList() {
               <div className="pt-2 border-t border-slate-200/70">
                 <LabStatusTracker status={order.status || 'Order Placed'} />
               </div>
+              <div className="pt-1 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => setSelectedReportOrder(order)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-[11px] font-bold transition cursor-pointer"
+                >
+                  <FileText className="w-3.5 h-3.5" />
+                  View Report PDF
+                </button>
+              </div>
             </div>
           ))}
         </div>
+      )}
+
+      {selectedReportOrder && (
+        <LabReportPreviewModal
+          order={selectedReportOrder}
+          onClose={() => setSelectedReportOrder(null)}
+        />
       )}
     </div>
   );
