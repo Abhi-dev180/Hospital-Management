@@ -4,14 +4,15 @@ import {
   Routes,
   Route,
   Navigate,
+  useLocation,
 } from "react-router-dom";
+import { motion } from "framer-motion";
 import { Toaster } from "react-hot-toast";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import GlobalLoader from "./components/GlobalLoader";
 import ProfilePage from "./pages/profile/ProfilePage";
 import FeedbackPage from "./pages/Feedback/FeedbackPage";        // wrapper that renders PublicFeedbackForm
-import PublicFeedbackForm from "./components/portal/PublicFeedbackForm";
 import ScrollToTop from "./components/ScrollToTop";
 import FloatingScrollTop from "./components/FloatingScrollTop";
 import ChatbotWidget from "./components/chatbot/ChatbotWidget";
@@ -35,7 +36,6 @@ const AdminCalendar = lazy(() => import("./pages/admin/AdminCalendar"));
 const Login = lazy(() => import("./pages/Login"));
 const UserDashboard = lazy(() => import("./pages/user/UserDashboard"));
 const SuperAdminDashboard = lazy(() => import("./pages/superadmin/SuperAdminDashboard"));
-const AdminLayout = lazy(() => import("./pages/admin/AdminLayout"));
 const AdminOverview = lazy(() => import("./pages/admin/AdminOverview"));
 const AdminTimings = lazy(() => import("./pages/admin/AdminTimings"));
 const AdminTranscriptions = lazy(() => import("./pages/admin/AdminTranscriptions"));
@@ -66,10 +66,17 @@ const UserPrescriptions = lazy(() => import("./pages/user/UserPrescriptions"));
 
 function AppRoutes() {
   useStripeSessionVerifier();
+  const location = useLocation();
 
   return (
     <Suspense fallback={<GlobalLoader />}>
-      <Routes>
+      <motion.div
+        key={location.pathname}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.25, ease: "easeOut" }}
+      >
+        <Routes>
         {/* ─── Public & Portal ─────────────────────────────── */}
         <Route path="/" element={<PortalHome />} />
         <Route path="/pricing" element={<PricingPage />} />
@@ -80,6 +87,7 @@ function AppRoutes() {
         <Route path="/appointment" element={<BookAppointmentPage />} />
         <Route path="/book-appointment" element={<Navigate to="/appointment" replace />} />
         <Route path="/schedule/:token" element={<SchedulePage />} />
+        <Route path="/register" element={<RegisterPage />} />
         <Route path="/register/:token" element={<RegisterPage />} />
         <Route path="/medpark" element={<Home />} />
         <Route path="/excellence" element={<CentreOfExcellence />} />
@@ -131,7 +139,8 @@ function AppRoutes() {
         <Route path="/profile" element={<ProfilePage />} />
 
         <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+        </Routes>
+      </motion.div>
     </Suspense>
   );
 }

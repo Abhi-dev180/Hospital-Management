@@ -44,13 +44,13 @@ export default function Footer() {
               <span>⚡</span> Quick Links
             </h4>
             <ul className="space-y-2.5 text-xs md:text-sm text-gray-300">
-              <li><Link to="/" className="hover:text-cyan-400 transition-colors flex items-center gap-1"><span>›</span> Home</Link></li>
-              <li><Link to="/excellence" className="hover:text-cyan-400 transition-colors flex items-center gap-1"><span>›</span> Centre of Excellence</Link></li>
-              <li><Link to="/doctors" className="hover:text-cyan-400 transition-colors flex items-center gap-1"><span>›</span> Doctors</Link></li>
-              <li><Link to="/hospitals" className="hover:text-cyan-400 transition-colors flex items-center gap-1"><span>›</span> Hospitals Network</Link></li>
-              <li><Link to="/contact" className="hover:text-cyan-400 transition-colors flex items-center gap-1"><span>›</span> Contact Us</Link></li>
-              <li><Link to="/appointment" className="hover:text-cyan-400 transition-colors flex items-center gap-1"><span>›</span> Book Appointment</Link></li>
-              <li><Link to="/login?role=superadmin" className="hover:text-cyan-400 transition-colors flex items-center gap-1"><span>›</span> Super Admin Login</Link></li>
+              <li><Link to="/" className="hover:text-cyan-400 hover:translate-x-1 transition-all flex items-center gap-1"><span>›</span> Home</Link></li>
+              <li><Link to="/excellence" className="hover:text-cyan-400 hover:translate-x-1 transition-all flex items-center gap-1"><span>›</span> Centre of Excellence</Link></li>
+              <li><Link to="/doctors" className="hover:text-cyan-400 hover:translate-x-1 transition-all flex items-center gap-1"><span>›</span> Doctors</Link></li>
+              <li><Link to="/hospitals" className="hover:text-cyan-400 hover:translate-x-1 transition-all flex items-center gap-1"><span>›</span> Hospitals Network</Link></li>
+              <li><Link to="/contact" className="hover:text-cyan-400 hover:translate-x-1 transition-all flex items-center gap-1"><span>›</span> Contact Us</Link></li>
+              <li><Link to="/appointment" className="hover:text-cyan-400 hover:translate-x-1 transition-all flex items-center gap-1"><span>›</span> Book Appointment</Link></li>
+              <li><Link to="/login?role=superadmin" className="hover:text-cyan-400 hover:translate-x-1 transition-all flex items-center gap-1"><span>›</span> Super Admin Login</Link></li>
             </ul>
           </motion.div>
 

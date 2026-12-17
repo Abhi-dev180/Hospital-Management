@@ -339,7 +339,7 @@ export default function UserMyAppointmentsList() {
 
   // ─── Filtered by Section Tab + Search + Status ───────────────
   const filtered = useMemo(() => {
-    return apptsList.filter((app) => {
+    const result = apptsList.filter((app) => {
       if (!app) return false;
       const isLab = app.appointmentType === 'Lab Test' || Boolean(app.serviceName);
 

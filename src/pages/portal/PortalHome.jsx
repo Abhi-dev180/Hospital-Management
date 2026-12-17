@@ -194,18 +194,22 @@ export default function PortalHome() {
               custom={3}
               className="mt-9 flex flex-wrap items-center gap-4"
             >
-              <button
+              <motion.button
+                whileHover={{ scale: 1.04, y: -2 }}
+                whileTap={{ scale: 0.97 }}
                 onClick={() => scrollTo('book-demo')}
-                className="inline-flex items-center gap-2 bg-medical-blue hover:bg-blue-600 text-white font-bold py-3.5 px-7 rounded-full shadow-lg shadow-blue-500/25 transition-all transform hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 bg-medical-blue hover:bg-blue-600 text-white font-bold py-3.5 px-7 rounded-full shadow-lg shadow-blue-500/25 transition-colors cursor-pointer"
               >
                 Book a Demo <ArrowRight className="w-4 h-4" />
-              </button>
-              <button
+              </motion.button>
+              <motion.button
+                whileHover={{ scale: 1.04, y: -2 }}
+                whileTap={{ scale: 0.97 }}
                 onClick={() => scrollTo('how-it-works')}
-                className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-md font-semibold py-3.5 px-6 rounded-full border border-white/30 shadow-md transition-all"
+                className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-md font-semibold py-3.5 px-6 rounded-full border border-white/30 shadow-md transition-colors cursor-pointer"
               >
                 How it works
-              </button>
+              </motion.button>
             </motion.div>
           </div>
         </div>
@@ -274,11 +278,12 @@ export default function PortalHome() {
                   variants={fade}
                   initial="hidden"
                   whileInView="show"
+                  whileHover={{ y: -6, scale: 1.01 }}
                   viewport={{ once: true, margin: '-60px' }}
                   custom={i}
-                  className="bg-white rounded-2xl p-7 shadow-sm border border-gray-100 hover:shadow-md hover:-translate-y-1 transition-all"
+                  className="group bg-white rounded-2xl p-7 shadow-sm border border-gray-100 hover:shadow-xl hover:border-blue-100 transition-all"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-medical-light text-medical-blue flex items-center justify-center mb-5">
+                  <div className="w-12 h-12 rounded-xl bg-medical-light text-medical-blue flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-medical-blue group-hover:text-white transition-all duration-300">
                     <Icon className="w-6 h-6" />
                   </div>
                   <h3 className="text-lg font-bold text-medical-dark mb-2">{f.title}</h3>
@@ -341,14 +346,18 @@ export default function PortalHome() {
                     variants={fade}
                     initial="hidden"
                     whileInView="show"
+                    whileHover={{ x: 6 }}
                     viewport={{ once: true, margin: '-60px' }}
                     custom={i}
                     className="relative flex gap-5 sm:gap-8 items-start"
                   >
-                    <div className="relative z-10 shrink-0 w-16 h-16 rounded-2xl bg-medical-blue text-white flex items-center justify-center shadow-lg">
+                    <motion.div
+                      whileHover={{ rotate: 6, scale: 1.08 }}
+                      className="relative z-10 shrink-0 w-16 h-16 rounded-2xl bg-medical-blue text-white flex items-center justify-center shadow-lg animate-pulse-ring"
+                    >
                       <Icon className="w-7 h-7" />
-                    </div>
-                    <div className="bg-slate-50 rounded-2xl p-6 shadow-sm border border-gray-100 flex-1">
+                    </motion.div>
+                    <div className="bg-slate-50 rounded-2xl p-6 shadow-sm border border-gray-100 hover:border-blue-200 hover:shadow-md transition-all flex-1">
                       <span className="text-xs font-bold text-medical-blue uppercase tracking-wider">Step {i + 1}</span>
                       <h3 className="text-lg font-bold text-medical-dark mt-1">{s.title}</h3>
                       <p className="text-gray-600 text-sm mt-1 leading-relaxed">{s.desc}</p>
@@ -379,7 +388,13 @@ export default function PortalHome() {
                 <img src={IMG.about} alt="Veterinary team with a cat" className="w-full h-full object-cover" />
               </div>
             </motion.div>
-            <div>
+            <motion.div
+              variants={fade}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true }}
+              custom={1}
+            >
               <span className="inline-flex items-center gap-2 text-medical-blue font-semibold text-sm uppercase tracking-wider">
                 <PawPrint className="w-4 h-4" /> About us
               </span>
@@ -389,13 +404,20 @@ export default function PortalHome() {
                 place — so veterinary teams can spend less time on admin and more time on care.
               </p>
               <div className="mt-6 space-y-3">
-                {['Trusted by 500+ clinics', 'Onboard in a single day', 'Dedicated support team'].map((t) => (
-                  <div key={t} className="flex items-center gap-3 text-sm text-gray-700">
+                {['Trusted by 500+ clinics', 'Onboard in a single day', 'Dedicated support team'].map((t, idx) => (
+                  <motion.div
+                    key={t}
+                    initial={{ opacity: 0, x: -12 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.15 + idx * 0.1 }}
+                    className="flex items-center gap-3 text-sm text-gray-700"
+                  >
                     <CheckCircle2 className="w-5 h-5 text-green-500 shrink-0" /> {t}
-                  </div>
+                  </motion.div>
                 ))}
               </div>
-            </div>
+            </motion.div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -407,11 +429,12 @@ export default function PortalHome() {
                   variants={fade}
                   initial="hidden"
                   whileInView="show"
+                  whileHover={{ y: -6, scale: 1.01 }}
                   viewport={{ once: true, margin: '-60px' }}
                   custom={i}
-                  className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100"
+                  className="group bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-xl hover:border-blue-100 transition-all"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-medical-light text-medical-blue flex items-center justify-center mb-5">
+                  <div className="w-12 h-12 rounded-xl bg-medical-light text-medical-blue flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-medical-blue group-hover:text-white transition-all duration-300">
                     <Icon className="w-6 h-6" />
                   </div>
                   <h3 className="text-lg font-bold text-medical-dark mb-2">{v.title}</h3>
@@ -428,15 +451,34 @@ export default function PortalHome() {
 
       {/* Video banner (UI reference from existing Home) */}
       <section className="py-20 bg-slate-900 text-white relative overflow-hidden">
+        <motion.div
+          aria-hidden
+          className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-blue-500/15 blur-3xl pointer-events-none"
+          animate={{ scale: [1, 1.18, 1], opacity: [0.4, 0.7, 0.4] }}
+          transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+        />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="relative aspect-video rounded-3xl overflow-hidden border border-slate-700 shadow-2xl bg-black">
-              <video autoPlay loop muted playsInline className="w-full h-full object-cover">
+            <motion.div
+              variants={fade}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true }}
+              className="relative aspect-video rounded-3xl overflow-hidden border border-slate-700 shadow-2xl bg-black"
+            >
+              <video autoPlay loop muted playsInline preload="none" className="w-full h-full object-cover">
                 <source src={homeTopVideo} type="video/mp4" />
               </video>
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />
-            </div>
-            <div className="space-y-6">
+            </motion.div>
+            <motion.div
+              variants={fade}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true }}
+              custom={1}
+              className="space-y-6"
+            >
               <span className="inline-block px-3.5 py-1 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold uppercase tracking-widest border border-blue-500/30">
                 See it in action
               </span>
@@ -456,7 +498,7 @@ export default function PortalHome() {
                 {[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-amber-400" />)}
                 <span className="text-slate-300 text-sm ml-2">Rated 4.9/5 by care teams</span>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -465,13 +507,19 @@ export default function PortalHome() {
       <section id="book-demo" className="scroll-mt-20 py-20 bg-gradient-to-br from-medical-dark to-medical-blue text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-10 [background-image:radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] [background-size:24px_24px]" />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center max-w-2xl mx-auto mb-10">
+          <motion.div
+            variants={fade}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            className="text-center max-w-2xl mx-auto mb-10"
+          >
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-xs font-semibold uppercase tracking-wider mb-5 border border-white/20">
               <PawPrint className="w-4 h-4" /> Book a live demo
             </div>
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight">See the Pet Hospital Portal in action</h2>
             <p className="mt-3 text-blue-100">Share a few details and pick a time. We’ll walk your team through everything.</p>
-          </div>
+          </motion.div>
           <BookDemoSection />
         </div>
       </section>

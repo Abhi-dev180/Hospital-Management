@@ -1442,9 +1442,14 @@ function ManageTab({ onBook }) {
     setAppointments([]);
     setEditing(null);
     try {
-      const res = await fetch(
-        `${API_URL}/api/appointments/manage/lookup?patientPhone=${encodeURIComponent(creds.patientPhone.trim())}&email=${encodeURIComponent(creds.email.trim())}`
-      );
+      const res = await fetch(`${API_URL}/api/appointments/lookup`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          patientPhone: creds.patientPhone.trim(),
+          email: creds.email.trim()
+        })
+      });
       const data = await res.json();
       if (!res.ok) {
         toast.error(data.message || 'Could not find appointments');
@@ -1473,8 +1478,8 @@ function ManageTab({ onBook }) {
     setBusyId(appt.id);
     setBusyAction('reschedule');
     try {
-      const res = await fetch(`${API_URL}/api/appointments/manage/${appt.id}/reschedule`, {
-        method: 'PATCH',
+      const res = await fetch(`${API_URL}/api/appointments/public/${appt.id}`, {
+        method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           patientPhone: creds.patientPhone.trim(),
@@ -1508,8 +1513,8 @@ function ManageTab({ onBook }) {
     setBusyId(appt.id);
     setBusyAction('cancel');
     try {
-      const res = await fetch(`${API_URL}/api/appointments/manage/${appt.id}/cancel`, {
-        method: 'PATCH',
+      const res = await fetch(`${API_URL}/api/appointments/public/${appt.id}`, {
+        method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           patientPhone: creds.patientPhone.trim(),
