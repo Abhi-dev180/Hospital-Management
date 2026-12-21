@@ -98,12 +98,12 @@
   - Frontend: Build `LabReportPreviewModal.jsx` displaying the generated PDF report with direct print and download controls.
   - Daily Outcome: System automatically compiles entered test parameters into a downloadable clinical PDF report.
 
-- [ ] Day 18: Scanned Physical Report Upload Support
+- [x] Day 18: Scanned Physical Report Upload Support
   - Backend: Implement `POST /api/lab-orders/:id/upload-scanned-report` with Cloudinary to allow clinics to upload pre-printed paper report scans.
   - Frontend: Add direct file upload tab in the technician order panel with drag-and-drop, file type validation (PDF/JPG/PNG, max 10MB), and progress bar.
   - Daily Outcome: Diagnostic labs can either enter digital parameters or upload scanned paper test reports.
 
-- [ ] Day 19: Patient Lab Reports Dashboard and Alert Dispatch
+- [x] Day 19: Patient Lab Reports Dashboard and Alert Dispatch
   - Backend: Configure automated email trigger to notify patient with direct download link when lab order status transitions to `Report Ready`.
   - Frontend: Build Patient Diagnostic Reports page (`UserLabReports.jsx`) with abnormal value warnings, summary chips, and single-click "Download Report" button.
   - Daily Outcome: Patients receive an alert and can view and download their verified lab report.

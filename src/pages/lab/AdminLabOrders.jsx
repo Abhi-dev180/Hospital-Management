@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from 'react';
-import { FlaskConical, Search, RefreshCw, Home, Building2, Clock, CheckCircle2, ClipboardEdit, FileText } from 'lucide-react';
+import { FlaskConical, Search, RefreshCw, Home, Building2, Clock, ClipboardEdit, FileText, UploadCloud, Paperclip } from 'lucide-react';
 import toast from 'react-hot-toast';
 import AdminLayout from '../admin/AdminLayout';
 import DashboardTabs from '../../components/DashboardTabs';
@@ -17,6 +17,7 @@ export default function AdminLabOrders() {
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [updatingId, setUpdatingId] = useState(null);
   const [selectedOrderForResults, setSelectedOrderForResults] = useState(null);
+  const [resultEntryTab, setResultEntryTab] = useState('digital');
   const [selectedOrderForReport, setSelectedOrderForReport] = useState(null);
 
   const handleAdvanceStatus = async (orderId, nextStatus) => {
@@ -191,23 +192,45 @@ export default function AdminLabOrders() {
                         />
                       </td>
                       <td className="py-3 px-3 whitespace-nowrap">
-                        <div className="flex items-center gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() => setSelectedOrderForResults(order)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition cursor-pointer"
-                          >
-                            <ClipboardEdit className="w-3.5 h-3.5" />
-                            Enter Results
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setSelectedOrderForReport(order)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-bold transition cursor-pointer"
-                          >
-                            <FileText className="w-3.5 h-3.5" />
-                            View PDF
-                          </button>
+                        <div className="flex flex-col gap-1.5">
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setResultEntryTab('digital');
+                                setSelectedOrderForResults(order);
+                              }}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition cursor-pointer"
+                            >
+                              <ClipboardEdit className="w-3.5 h-3.5" />
+                              Enter Results
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setResultEntryTab('upload');
+                                setSelectedOrderForResults(order);
+                              }}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold transition cursor-pointer"
+                            >
+                              <UploadCloud className="w-3.5 h-3.5" />
+                              Upload Scan
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setSelectedOrderForReport(order)}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-bold transition cursor-pointer"
+                            >
+                              <FileText className="w-3.5 h-3.5" />
+                              View Report
+                            </button>
+                          </div>
+                          {order.scannedReportUrl && (
+                            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700">
+                              <Paperclip className="w-3 h-3" />
+                              Scan Attached: {order.scannedReportName || 'Report File'}
+                            </span>
+                          )}
                         </div>
                       </td>
                     </tr>
@@ -222,6 +245,7 @@ export default function AdminLabOrders() {
       {selectedOrderForResults && (
         <AdminLabResultEntry
           order={selectedOrderForResults}
+          initialTab={resultEntryTab}
           onClose={() => setSelectedOrderForResults(null)}
           onSaved={() => fetchOrders()}
         />

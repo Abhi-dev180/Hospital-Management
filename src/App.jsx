@@ -63,6 +63,7 @@ const AdminLabShell = lazy(() => import("./pages/lab/AdminLabShell"));
 const AdminLabCatalog = lazy(() => import("./pages/lab/AdminLabCatalog"));
 const AdminLabOrders = lazy(() => import("./pages/lab/AdminLabOrders"));
 const UserPrescriptions = lazy(() => import("./pages/user/UserPrescriptions"));
+const UserLabReports = lazy(() => import("./pages/user/UserLabReports"));
 
 function AppRoutes() {
   useStripeSessionVerifier();
@@ -106,6 +107,7 @@ function AppRoutes() {
         <Route path="/dashboard/book-appointment" element={<UserBookAppointment />} />
         <Route path="/dashboard/my-appointments" element={<UserMyAppointments />} />
         <Route path="/dashboard/prescriptions" element={<UserPrescriptions />} />
+        <Route path="/dashboard/lab-reports" element={<UserLabReports />} />
         <Route path="/user/my-appointments" element={<Navigate to="/dashboard/my-appointments" replace />} />
         <Route path="/dashboard/feedbacks" element={<UserFeedbacks />} />
 

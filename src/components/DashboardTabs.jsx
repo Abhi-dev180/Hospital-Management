@@ -43,6 +43,7 @@ const ROLE_TABS = {
     { name: 'Book Consult', to: '/dashboard/book-appointment', icon: Stethoscope },
     { name: 'Appointments', to: '/dashboard/my-appointments', icon: CalendarCheck },
     { name: 'Prescriptions', to: '/dashboard/prescriptions', icon: FileText },
+    { name: 'Lab Reports', to: '/dashboard/lab-reports', icon: FlaskConical },
     { name: 'Lab Bookings', to: '/dashboard/my-appointments?tab=lab', icon: FlaskConical },
     { name: 'Refunds & Settlements', to: '/dashboard/my-appointments?tab=refunds', icon: DollarSign },
     { name: 'Explore Hospitals', to: '/dashboard/explore-hospitals', icon: Building2 },

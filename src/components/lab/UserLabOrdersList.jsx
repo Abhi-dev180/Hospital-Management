@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { FlaskConical, Home, Building2, Clock, FileText } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { FlaskConical, Home, Building2, Clock, FileText, ArrowRight } from 'lucide-react';
 import API_URL from '../../config/api';
 import LabStatusTracker from './LabStatusTracker';
 import LabReportPreviewModal from './LabReportPreviewModal';
@@ -47,9 +48,17 @@ export default function UserLabOrdersList() {
             <p className="text-[11px] text-slate-500">Track sample collection and report status</p>
           </div>
         </div>
-        <span className="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">
-          {orders.length} {orders.length === 1 ? 'Order' : 'Orders'}
-        </span>
+        <div className="flex items-center gap-2">
+          <Link
+            to="/dashboard/lab-reports"
+            className="inline-flex items-center gap-1 text-xs font-bold text-indigo-700 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1 rounded-full transition"
+          >
+            All Reports <ArrowRight className="w-3 h-3" />
+          </Link>
+          <span className="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">
+            {orders.length} {orders.length === 1 ? 'Order' : 'Orders'}
+          </span>
+        </div>
       </div>
 
       {orders.length === 0 ? (
