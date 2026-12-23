@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Plus, Edit3, Trash2, RefreshCw, Sparkles, Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import confirmToast from '../../utils/sweetConfirm';
 import API_URL from '../../config/api';
 import DashboardLayout from '../../components/DashboardLayout';
 import DashboardTabs from '../../components/DashboardTabs';
@@ -181,9 +182,12 @@ export default function SuperAdminManageHospitals() {
   };
 
   const handleDelete = async (id) => {
-     if (!window.confirm('Are you sure you want to delete this hospital?.')) {
-    return; 
-  }
+    const ok = await confirmToast('Are you sure you want to delete this hospital?', {
+      title: 'Delete Hospital',
+      confirmText: 'Yes, Delete',
+      tone: 'danger'
+    });
+    if (!ok) return;
     try {
       const token = localStorage.getItem('token');
       const res = await fetch(`${API_URL}/api/hospitals/${id}`, {

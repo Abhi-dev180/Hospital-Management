@@ -6,6 +6,7 @@ import {
   Shield, UserCog, User, BadgeCheck, AlertCircle
 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import confirmToast from '../../utils/sweetConfirm';
 import API_URL from '../../config/api';
 import DashboardLayout from '../../components/DashboardLayout';
 import DashboardTabs from '../../components/DashboardTabs';
@@ -130,7 +131,12 @@ export default function SuperAdminUsers() {
   };
 
   const remove = async (u) => {
-    if (!window.confirm(`Delete user "${u.name}" (${u.email})?`)) return;
+    const ok = await confirmToast(`Delete user "${u.name}" (${u.email})?`, {
+      title: 'Delete User',
+      confirmText: 'Yes, Delete',
+      tone: 'danger'
+    });
+    if (!ok) return;
     try {
       const res = await fetch(`${API_URL}/api/auth/users/${u.id}`, { method: 'DELETE', headers: authHeaders() });
       const data = await res.json();

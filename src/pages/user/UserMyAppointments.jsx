@@ -46,6 +46,7 @@ import Pagination from '../../components/Pagination';
 import SlotSelector from '../../components/SlotSelector';
 import AppointmentFeedbackModal from '../../components/portal/AppointmentFeedbackModal';
 import { ListSkeleton } from '../../components/Loader';
+import { useWebSocket } from '../../hooks/useWebSocket';
 
 const PER_PAGE = 5;
 
@@ -113,11 +114,38 @@ export default function UserMyAppointmentsList() {
       fetchAppointments();
     };
 
+    const handleFocus = () => {
+      if (localStorage.getItem('token')) fetchAppointments();
+    };
+
     window.addEventListener('appointment_payment_verified', handlePaymentVerified);
+    window.addEventListener('focus', handleFocus);
     return () => {
       window.removeEventListener('appointment_payment_verified', handlePaymentVerified);
+      window.removeEventListener('focus', handleFocus);
     };
   }, [navigate]);
+
+  // Real-time status updates when admin changes Pending -> Confirmed / Completed / Cancelled
+  useWebSocket('appointment_updated', (updated) => {
+    if (!updated?.id) return;
+    setAppointments((prev) => {
+      const list = Array.isArray(prev) ? prev : [];
+      const exists = list.some((a) => String(a.id) === String(updated.id));
+      if (!exists) return list;
+      return list.map((a) => (String(a.id) === String(updated.id) ? { ...a, ...updated } : a));
+    });
+  });
+
+  useWebSocket('appointment_created', (created) => {
+    if (!created?.id) return;
+    fetchAppointments();
+  });
+
+  useWebSocket('appointment_deleted', ({ id }) => {
+    if (!id) return;
+    setAppointments((prev) => (Array.isArray(prev) ? prev.filter((a) => String(a.id) !== String(id)) : []));
+  });
 
   // ─── Handle Stripe return callback ──────────────────────────
   useEffect(() => {
@@ -689,8 +717,8 @@ export default function UserMyAppointmentsList() {
                         )}
 
                         {/* Status Badge */}
-                        <span className={`px-3 py-0.5 rounded-full text-xs font-bold border ${getStatusBadge(app.status)}`}>
-                          {app.status}
+                        <span className={`px-3 py-0.5 rounded-full text-xs font-bold border ${getStatusBadge(app.status || 'Pending')}`}>
+                          {app.status || 'Pending'}
                         </span>
 
                         {/* Turnaround time badge for lab test */}

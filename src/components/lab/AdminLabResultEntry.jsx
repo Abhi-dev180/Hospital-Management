@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   X, Plus, Trash2, AlertTriangle, CheckCircle2, Save,
   UploadCloud, FileText, Image as ImageIcon, ClipboardEdit, ExternalLink
@@ -34,11 +34,33 @@ const formatBytes = (bytes = 0) => {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 };
 
+const mapResultToRow = (r) => ({
+  testId: r.testId || null,
+  testName: r.testName || '',
+  observedValue: r.observedValue !== undefined && r.observedValue !== null ? String(r.observedValue) : '',
+  refMin: r.refMin !== undefined && r.refMin !== null ? String(r.refMin) : '',
+  refMax: r.refMax !== undefined && r.refMax !== null ? String(r.refMax) : '',
+  units: r.units || '',
+  technicianNotes: r.technicianNotes || ''
+});
+
+const STARTER_ROW = {
+  testName: 'Hemoglobin',
+  observedValue: '',
+  refMin: '12.0',
+  refMax: '17.5',
+  units: 'g/dL',
+  technicianNotes: ''
+};
+
 export default function AdminLabResultEntry({ order, initialTab = 'digital', onClose, onSaved }) {
   const [activeTab, setActiveTab] = useState(initialTab);
-  const [rows, setRows] = useState([
-    { testName: 'Hemoglobin', observedValue: '', refMin: '12.0', refMax: '17.5', units: 'g/dL', technicianNotes: '' }
-  ]);
+  const [rows, setRows] = useState(() =>
+    Array.isArray(order?.results) && order.results.length > 0
+      ? order.results.map(mapResultToRow)
+      : [{ ...STARTER_ROW }]
+  );
+  const [loadingResults, setLoadingResults] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   // Scanned Report Upload State
@@ -51,6 +73,40 @@ export default function AdminLabResultEntry({ order, initialTab = 'digital', onC
   const [markReady, setMarkReady] = useState(true);
   const [uploadProgress, setUploadProgress] = useState(0);
   const [uploading, setUploading] = useState(false);
+
+  useEffect(() => {
+    setActiveTab(initialTab);
+  }, [initialTab, order?.id]);
+
+  useEffect(() => {
+    if (!order?.id) return;
+    if (Array.isArray(order.results) && order.results.length > 0) {
+      setRows(order.results.map(mapResultToRow));
+      return;
+    }
+    let active = true;
+    setLoadingResults(true);
+    const token = localStorage.getItem('token');
+    fetch(`${API_URL}/api/lab-orders/${order.id}/results`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {}
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data) return;
+        if (Array.isArray(data.results) && data.results.length > 0) {
+          setRows(data.results.map(mapResultToRow));
+        } else {
+          setRows([{ ...STARTER_ROW }]);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (active) setLoadingResults(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [order?.id, order?.results]);
 
   if (!order) return null;
 
@@ -248,106 +304,149 @@ export default function AdminLabResultEntry({ order, initialTab = 'digital', onC
         </div>
 
         {activeTab === 'digital' ? (
-          <form onSubmit={handleSubmit} className="p-5 overflow-y-auto space-y-4 flex-1">
-            {rows.map((row, idx) => {
-              const abnormal = isValueAbnormal(row.observedValue, row.refMin, row.refMax);
-              return (
-                <div
-                  key={idx}
-                  className={`p-3.5 rounded-xl border transition-all space-y-3 ${
-                    abnormal ? 'border-rose-400 bg-rose-50/70' : 'border-slate-200 bg-slate-50/40'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-slate-600">Parameter #{idx + 1}</span>
-                    <div className="flex items-center gap-2">
-                      {row.observedValue !== '' && (
-                        abnormal ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-600 text-white">
-                            <AlertTriangle className="w-3 h-3" /> ABNORMAL
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">
-                            <CheckCircle2 className="w-3 h-3" /> NORMAL
-                          </span>
-                        )
-                      )}
-                      {rows.length > 1 && (
-                        <button type="button" onClick={() => removeRow(idx)} className="text-rose-500 hover:text-rose-700 cursor-pointer">
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      )}
+          <form onSubmit={handleSubmit} className="flex flex-col flex-1 min-h-0 overflow-hidden">
+            <div className="p-5 overflow-y-auto space-y-4 flex-1">
+              {loadingResults && (
+                <div className="text-xs font-semibold text-indigo-600 bg-indigo-50 border border-indigo-100 px-3 py-2 rounded-xl">
+                  Loading saved parameters...
+                </div>
+              )}
+              {!loadingResults && Array.isArray(order?.results) && order.results.length > 0 && (
+                <div className="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-xl flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  Showing {rows.length} saved parameter(s). Edit values below and click Save Results to update.
+                </div>
+              )}
+              {rows.map((row, idx) => {
+                const abnormal = isValueAbnormal(row.observedValue, row.refMin, row.refMax);
+                return (
+                  <div
+                    key={idx}
+                    className={`p-3.5 rounded-xl border transition-all space-y-3 ${
+                      abnormal ? 'border-rose-400 bg-rose-50/70' : 'border-slate-200 bg-slate-50/40'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold text-slate-600">Parameter #{idx + 1}</span>
+                      <div className="flex items-center gap-2">
+                        {row.observedValue !== '' && (
+                          abnormal ? (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-600 text-white">
+                              <AlertTriangle className="w-3 h-3" /> ABNORMAL
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">
+                              <CheckCircle2 className="w-3 h-3" /> NORMAL
+                            </span>
+                          )
+                        )}
+                        {rows.length > 1 && (
+                          <button type="button" onClick={() => removeRow(idx)} className="text-rose-500 hover:text-rose-700 cursor-pointer">
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                      <div className="col-span-2 sm:col-span-2">
+                        <label className="block text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">
+                          Parameter Name *
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="e.g. Hemoglobin"
+                          value={row.testName}
+                          onChange={(e) => updateRow(idx, 'testName', e.target.value)}
+                          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs bg-white"
+                          required
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">
+                          Observed Value *
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="e.g. 14.2"
+                          value={row.observedValue}
+                          onChange={(e) => updateRow(idx, 'observedValue', e.target.value)}
+                          className={`w-full px-3 py-2 rounded-lg border text-xs font-bold ${
+                            abnormal
+                              ? 'border-rose-500 bg-rose-100 text-rose-900 focus:ring-rose-500'
+                              : 'border-slate-200 bg-white text-slate-900'
+                          }`}
+                          required
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">
+                          Ref Min
+                        </label>
+                        <input
+                          type="number"
+                          step="any"
+                          placeholder="Min"
+                          value={row.refMin}
+                          onChange={(e) => updateRow(idx, 'refMin', e.target.value)}
+                          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs bg-white"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">
+                          Ref Max
+                        </label>
+                        <input
+                          type="number"
+                          step="any"
+                          placeholder="Max"
+                          value={row.refMax}
+                          onChange={(e) => updateRow(idx, 'refMax', e.target.value)}
+                          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs bg-white"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                      <div>
+                        <label className="block text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">
+                          Units
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="e.g. g/dL, mg/dL"
+                          value={row.units}
+                          onChange={(e) => updateRow(idx, 'units', e.target.value)}
+                          className="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs bg-white"
+                        />
+                      </div>
+                      <div className="sm:col-span-2">
+                        <label className="block text-[10px] font-bold uppercase tracking-wide text-slate-500 mb-1">
+                          Technician Notes (optional)
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="Clinical note or observation"
+                          value={row.technicianNotes}
+                          onChange={(e) => updateRow(idx, 'technicianNotes', e.target.value)}
+                          className="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs bg-white"
+                        />
+                      </div>
                     </div>
                   </div>
+                );
+              })}
 
-                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-                    <input
-                      type="text"
-                      placeholder="Parameter Name *"
-                      value={row.testName}
-                      onChange={(e) => updateRow(idx, 'testName', e.target.value)}
-                      className="col-span-2 sm:col-span-2 px-3 py-2 rounded-lg border border-slate-200 text-xs bg-white"
-                      required
-                    />
-                    <input
-                      type="text"
-                      placeholder="Observed Value *"
-                      value={row.observedValue}
-                      onChange={(e) => updateRow(idx, 'observedValue', e.target.value)}
-                      className={`px-3 py-2 rounded-lg border text-xs font-bold ${
-                        abnormal
-                          ? 'border-rose-500 bg-rose-100 text-rose-900 focus:ring-rose-500'
-                          : 'border-slate-200 bg-white text-slate-900'
-                      }`}
-                      required
-                    />
-                    <input
-                      type="number"
-                      step="any"
-                      placeholder="Ref Min"
-                      value={row.refMin}
-                      onChange={(e) => updateRow(idx, 'refMin', e.target.value)}
-                      className="px-3 py-2 rounded-lg border border-slate-200 text-xs bg-white"
-                    />
-                    <input
-                      type="number"
-                      step="any"
-                      placeholder="Ref Max"
-                      value={row.refMax}
-                      onChange={(e) => updateRow(idx, 'refMax', e.target.value)}
-                      className="px-3 py-2 rounded-lg border border-slate-200 text-xs bg-white"
-                    />
-                  </div>
+              <button
+                type="button"
+                onClick={addRow}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" /> Add Parameter
+              </button>
+            </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                    <input
-                      type="text"
-                      placeholder="Units (e.g. g/dL, mg/dL)"
-                      value={row.units}
-                      onChange={(e) => updateRow(idx, 'units', e.target.value)}
-                      className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs bg-white"
-                    />
-                    <input
-                      type="text"
-                      placeholder="Technician Notes (optional)"
-                      value={row.technicianNotes}
-                      onChange={(e) => updateRow(idx, 'technicianNotes', e.target.value)}
-                      className="sm:col-span-2 px-3 py-1.5 rounded-lg border border-slate-200 text-xs bg-white"
-                    />
-                  </div>
-                </div>
-              );
-            })}
-
-            <button
-              type="button"
-              onClick={addRow}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer"
-            >
-              <Plus className="w-3.5 h-3.5" /> Add Parameter
-            </button>
-
-            <div className="pt-3 border-t border-slate-200 flex justify-end gap-2">
+            <div className="px-5 py-3.5 border-t border-slate-200 bg-white flex justify-end gap-2 shrink-0">
               <button type="button" onClick={onClose} className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
                 Cancel
               </button>

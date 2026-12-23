@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
+import confirmToast from '../../utils/sweetConfirm';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FileText, AlertCircle, Plus, Edit3, Trash2, X } from 'lucide-react';
 import API_URL from '../../config/api';
@@ -52,7 +53,12 @@ export default function AdminTranscriptions() {
   };
 
   const remove = async (t) => {
-    if (!window.confirm('Delete this transcription?')) return;
+    const ok = await confirmToast('Delete this transcription?', {
+      title: 'Delete Transcription',
+      confirmText: 'Yes, Delete',
+      tone: 'danger'
+    });
+    if (!ok) return;
     try {
       const res = await fetch(`${API_URL}/api/calls/transcriptions/${t.id}`, { method: 'DELETE', headers: authHeaders() });
       const data = await res.json();

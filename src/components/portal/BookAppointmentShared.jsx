@@ -10,6 +10,7 @@ import {
   PawPrint, Dog, Venus, DollarSign
 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import confirmToast from '../../utils/sweetConfirm';
 import API_URL from '../../config/api';
 import Loader, { ListSkeleton, OverlayLoader } from '../../components/Loader';
 import AppointmentPaymentModal from '../AppointmentPaymentModal';
@@ -503,33 +504,6 @@ function BookTab({ hospitals, presetHospitalId, onManage }) {
       const data = await res.json();
       if (!res.ok) return toast.error(data.message || 'Could not book appointment');
       const savedAppt = data.appointment || data;
-
-      if (finalPayload.appointmentType === 'Lab Test') {
-        const isHome = String(finalPayload.sampleType || '').toLowerCase().includes('home');
-        fetch(`${API_URL}/api/lab-orders`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            ...(token ? { Authorization: `Bearer ${token}` } : {})
-          },
-          body: JSON.stringify({
-            patientName: finalPayload.patientName,
-            patientEmail: finalPayload.email,
-            patientPhone: finalPayload.patientPhone,
-            hospitalId: finalPayload.hospitalId,
-            hospitalName: hospitals.find((h) => String(h.id) === String(finalPayload.hospitalId))?.name || '',
-            collectionType: isHome ? 'Home Collection' : 'Hospital Visit',
-            homeAddress: isHome ? (finalPayload.address || '') : '',
-            scheduledDate: finalPayload.date,
-            scheduledTime: finalPayload.time,
-            totalAmount: finalPayload.paymentAmount,
-            paymentStatus: finalPayload.paymentStatus,
-            paymentId: finalPayload.paymentId,
-            paymentMethod: finalPayload.paymentMethod,
-            testIds: selectedLabObj?.id ? [selectedLabObj.id] : []
-          })
-        }).catch(() => {});
-      }
 
       setConfirmedAppointment(savedAppt);
       setDone(true);
@@ -1508,7 +1482,12 @@ function ManageTab({ onBook }) {
       ? `Are you sure you want to cancel appointment #${appt.appointment_number || appt.id}?\n\nRefund of 90% (₹${Math.round(Number(appt.paymentAmount || 500) * 0.9)}) will be processed automatically to your payment source.`
       : `Are you sure you want to cancel appointment #${appt.appointment_number || appt.id}?`;
 
-    if (!window.confirm(msg)) return;
+    const ok = await confirmToast(msg, {
+      title: 'Cancel Appointment',
+      confirmText: 'Yes, Cancel Booking',
+      tone: 'danger'
+    });
+    if (!ok) return;
 
     setBusyId(appt.id);
     setBusyAction('cancel');

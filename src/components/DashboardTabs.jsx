@@ -20,6 +20,7 @@ const ROLE_TABS = {
     { name: 'Manage Admin', to: '/superadmin/manage-admin', icon: ShieldCheck },
     { name: 'Manage Hospitals', to: '/superadmin/manage-hospitals', icon: Building2 },
     { name: 'Appointments', to: '/superadmin/appointments', badge: 'appointments', icon: CalendarCheck },
+    { name: 'Lab Orders', to: '/admin/lab-orders', icon: FlaskConical },
     { name: 'Lab Bookings', to: '/superadmin/appointments?tab=lab', icon: FlaskConical },
     { name: 'Refunds & Settlements', to: '/superadmin/appointments?tab=refunds', icon: DollarSign },
     { name: 'Calendar', to: '/superadmin/calendar', icon: Calendar },

@@ -73,9 +73,9 @@ function AppRoutes() {
     <Suspense fallback={<GlobalLoader />}>
       <motion.div
         key={location.pathname}
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.25, ease: "easeOut" }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.22, ease: "easeOut" }}
       >
         <Routes>
         {/* ─── Public & Portal ─────────────────────────────── */}
@@ -234,9 +234,9 @@ function AppContent() {
         }}
       />
 
-      <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
+      <div className="min-h-screen bg-slate-50 flex flex-col font-sans overflow-x-clip">
         <Navbar />
-        <main className="flex-grow">
+        <main className="flex-grow overflow-x-clip">
           <AppRoutes />
         </main>
         <Footer />

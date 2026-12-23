@@ -26,6 +26,7 @@ import {
   DollarSign
 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import confirmToast from '../../utils/sweetConfirm';
 import API_URL from '../../config/api';
 import DashboardLayout from '../../components/DashboardLayout';
 import DashboardTabs from '../../components/DashboardTabs';
@@ -240,7 +241,12 @@ export default function SuperAdminManageServices() {
   };
 
   const handleDelete = async (id, name) => {
-    if (!window.confirm(`Are you sure you want to delete "${name}"?`)) return;
+    const ok = await confirmToast(`Are you sure you want to delete "${name}"?`, {
+      title: 'Delete Lab Service',
+      confirmText: 'Yes, Delete',
+      tone: 'danger'
+    });
+    if (!ok) return;
 
     try {
       const res = await fetch(`${API_URL}/api/services/${id}`, {

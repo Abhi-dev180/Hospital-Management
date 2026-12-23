@@ -5,14 +5,14 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-medical-dark text-white pt-5 pb-4 border-t-4 border-medical-blue">
+    <footer className="bg-medical-dark text-white pt-5 pb-4 border-t-4 border-medical-blue overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-6">
         {/* Brand & Summary Header Banner */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, amount: 0.05 }}
+          transition={{ duration: 0.45 }}
           className="mb-5 pb-3 border-b border-gray-700/80"
         >
           <div className="flex items-center gap-3 mb-4">
@@ -35,10 +35,10 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12 mb-12">
           {/* Quick Links */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.45, delay: 0.08 }}
           >
             <h4 className="text-base md:text-lg font-bold mb-4 border-b border-gray-600 pb-2 text-white flex items-center gap-1.5">
               <span>⚡</span> Quick Links
@@ -56,10 +56,10 @@ export default function Footer() {
 
           {/* Departments */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.45, delay: 0.14 }}
           >
             <h4 className="text-base md:text-lg font-bold mb-4 border-b border-gray-600 pb-2 text-white flex items-center gap-1.5">
               <span>🏥</span> Departments
@@ -76,10 +76,10 @@ export default function Footer() {
 
           {/* Contact Info */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.3 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.45, delay: 0.2 }}
             className="col-span-2 md:col-span-1 border-t md:border-t-0 border-gray-700/80 pt-6 md:pt-0"
           >
             <h4 className="text-base md:text-lg font-bold mb-4 border-b border-gray-600 pb-2 text-white flex items-center gap-1.5">

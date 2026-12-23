@@ -108,7 +108,7 @@
   - Frontend: Build Patient Diagnostic Reports page (`UserLabReports.jsx`) with abnormal value warnings, summary chips, and single-click "Download Report" button.
   - Daily Outcome: Patients receive an alert and can view and download their verified lab report.
 
-- [ ] Day 20: Diagnostic Module QA, Validation, and Polish
+- [x] Day 20: Diagnostic Module QA, Validation, and Polish
   - Backend: Write tests covering edge cases (decimal values, zero values, missing reference ranges, invalid status transitions).
   - Frontend: Add skeleton loading states, empty state screens ("No lab tests ordered"), and test responsive layout on mobile screens.
   - Daily Outcome: Module 2 is thoroughly validated and ready for production use.
@@ -117,7 +117,7 @@
 
 ## MODULE 3: LIVE OPD QUEUE AND TOKEN DISPLAY (DAYS 21 TO 30)
 
-- [ ] Day 21: Queue Schema and Client WebSocket Hook
+- [x] Day 21: Queue Schema and Client WebSocket Hook
   - Backend: Create Supabase SQL tables for `queue_tokens`, `opd_counters`, and `queue_audit_logs` tracking token number, status, counter, called at, and completed at.
   - Frontend: Create custom React hook `useQueueSocket.js` to manage WebSocket client connection, channel subscription, message dispatch, and auto-reconnection.
   - Daily Outcome: Queue database schema in place and frontend ready to receive real-time socket events.

@@ -43,6 +43,7 @@ import Pagination from '../../components/Pagination';
 import AppointmentFeedbackModal from '../../components/portal/AppointmentFeedbackModal';
 import AppointmentPaymentModal from '../../components/AppointmentPaymentModal';
 import { ListSkeleton } from '../../components/Loader';
+import { useWebSocket } from '../../hooks/useWebSocket';
 
 const APPOINTMENTS_PER_PAGE = 4;
 
@@ -99,7 +100,32 @@ export default function UserDashboard() {
     } else {
       navigate('/login');
     }
+    const onFocus = () => {
+      const t = localStorage.getItem('token');
+      if (t) fetchAppointments(t);
+    };
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
   }, [navigate]);
+
+  useWebSocket('appointment_updated', (updated) => {
+    if (!updated?.id) return;
+    setAppointments((prev) => {
+      const list = Array.isArray(prev) ? prev : [];
+      if (!list.some((a) => String(a.id) === String(updated.id))) return list;
+      return list.map((a) => (String(a.id) === String(updated.id) ? { ...a, ...updated } : a));
+    });
+  });
+
+  useWebSocket('appointment_created', () => {
+    const t = localStorage.getItem('token');
+    if (t) fetchAppointments(t);
+  });
+
+  useWebSocket('appointment_deleted', ({ id }) => {
+    if (!id) return;
+    setAppointments((prev) => (Array.isArray(prev) ? prev.filter((a) => String(a.id) !== String(id)) : []));
+  });
 
   const fetchHospitals = async () => {
     try {
@@ -938,16 +964,21 @@ export default function UserDashboard() {
                             </span>
                           )}
                           <span
-                            className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${app.status === 'Pending'
-                                ? 'bg-yellow-100 text-yellow-800'
+                            className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+                              (app.status || 'Pending') === 'Pending'
+                                ? 'bg-amber-100 text-amber-800'
                                 : app.status === 'Completed'
-                                  ? 'bg-green-100 text-green-800'
+                                  ? 'bg-emerald-100 text-emerald-800'
                                   : app.status === 'Cancelled'
-                                    ? 'bg-red-100 text-red-800'
-                                    : 'bg-blue-100 text-blue-800'
-                              }`}
+                                    ? 'bg-rose-100 text-rose-800'
+                                    : app.status === 'In Progress'
+                                      ? 'bg-purple-100 text-purple-800'
+                                      : app.status === 'Rescheduled'
+                                        ? 'bg-cyan-100 text-cyan-800'
+                                        : 'bg-blue-100 text-blue-800'
+                            }`}
                           >
-                            {app.status}
+                            {app.status || 'Pending'}
                           </span>
                         </div>
 

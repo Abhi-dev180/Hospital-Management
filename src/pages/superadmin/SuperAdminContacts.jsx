@@ -7,6 +7,7 @@ import {
   Paperclip, ExternalLink, FileText, Globe
 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import confirmToast from '../../utils/sweetConfirm';
 import API_URL from '../../config/api';
 import DashboardLayout from '../../components/DashboardLayout';
 import Loader, { TableSkeleton, StatSkeleton, OverlayLoader } from '../../components/Loader';
@@ -65,7 +66,15 @@ export default function SuperAdminContacts() {
 
   const handleBulkDelete = async () => {
     if (selectedIds.length === 0) return;
-    if (!window.confirm(`Are you sure you want to delete ${selectedIds.length} selected support message(s)?`)) return;
+    const ok = await confirmToast(
+      `Are you sure you want to delete ${selectedIds.length} selected support message(s)?`,
+      {
+        title: 'Delete Support Messages',
+        confirmText: 'Yes, Delete All',
+        tone: 'danger'
+      }
+    );
+    if (!ok) return;
 
     setBulkDeleting(true);
     try {

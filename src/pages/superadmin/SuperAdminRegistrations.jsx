@@ -6,6 +6,7 @@ import {
   ClipboardList, Clock, UserCheck, Ban, Link2, MoreVertical, X
 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import confirmToast from '../../utils/sweetConfirm';
 import API_URL from '../../config/api';
 import DashboardLayout from '../../components/DashboardLayout';
 import DashboardTabs from '../../components/DashboardTabs';
@@ -66,7 +67,12 @@ export default function SuperAdminRegistrations() {
 
   const syncSessionFor = async (r) => {
     if (!r?.payment?.stripe_session_id) return toast.error('No session id available');
-    if (!window.confirm('Re-sync this payment from Stripe?')) return;
+    const ok = await confirmToast('Re-sync this payment from Stripe?', {
+      title: 'Sync Payment',
+      confirmText: 'Yes, Re-sync',
+      tone: 'info'
+    });
+    if (!ok) return;
     try {
       toast.loading('Resyncing session…', { id: `sync-${r.id}` });
       const res = await fetch(`${API_URL}/api/payments/sync-session`, {
@@ -123,7 +129,14 @@ export default function SuperAdminRegistrations() {
   };
 
   const setStatus = async (r, status) => {
-    if ((status === 'denied' || status === 'inactive') && !window.confirm(`Set "${r.hospitalName}" to ${status}?`)) return;
+    if (status === 'denied' || status === 'inactive') {
+      const ok = await confirmToast(`Set "${r.hospitalName}" to ${status}?`, {
+        title: 'Update Registration Status',
+        confirmText: `Yes, Set ${status}`,
+        tone: 'warning'
+      });
+      if (!ok) return;
+    }
     try {
       const res = await fetch(`${API_URL}/api/registrations/${r.id}`, {
         method: 'PATCH', headers: authHeaders(), body: JSON.stringify({ status })
@@ -138,7 +151,12 @@ export default function SuperAdminRegistrations() {
   };
 
   const remove = async (r) => {
-    if (!window.confirm(`Delete the registration for "${r.hospitalName}"?`)) return;
+    const ok = await confirmToast(`Delete the registration for "${r.hospitalName}"?`, {
+      title: 'Delete Registration',
+      confirmText: 'Yes, Delete',
+      tone: 'danger'
+    });
+    if (!ok) return;
     try {
       const res = await fetch(`${API_URL}/api/registrations/${r.id}`, { method: 'DELETE', headers: authHeaders() });
       const data = await res.json();

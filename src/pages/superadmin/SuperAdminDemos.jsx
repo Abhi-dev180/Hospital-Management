@@ -26,6 +26,7 @@ import {
   MoreVertical,
 } from "lucide-react";
 import toast from "react-hot-toast";
+import confirmToast from "../../utils/sweetConfirm";
 import API_URL from "../../config/api";
 import DashboardLayout from "../../components/DashboardLayout";
 import DashboardTabs from "../../components/DashboardTabs";
@@ -313,8 +314,12 @@ export default function SuperAdminDemos() {
 
   const handleDelete = async (b) => {
     setActiveMenuId(null);
-    if (!window.confirm(`Delete the demo booking for "${b.hospital_name}"?`))
-      return;
+    const ok = await confirmToast(`Delete the demo booking for "${b.hospital_name}"?`, {
+      title: "Delete Demo Booking",
+      confirmText: "Yes, Delete",
+      tone: "danger",
+    });
+    if (!ok) return;
     try {
       const res = await fetch(`${API_URL}/api/demos/${b.id}`, {
         method: "DELETE",

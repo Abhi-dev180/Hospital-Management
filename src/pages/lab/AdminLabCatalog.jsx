@@ -11,6 +11,7 @@ import {
 import toast from 'react-hot-toast';
 import AdminLayout from '../admin/AdminLayout';
 import DashboardTabs from '../../components/DashboardTabs';
+import { ListSkeleton, TableSkeleton } from '../../components/Loader';
 import API_URL from '../../config/api';
 
 const EMPTY_FORM = {
@@ -180,20 +181,76 @@ export default function AdminLabCatalog() {
           </div>
         </div>
 
-        {/* Table */}
+        {/* Table / Mobile Cards */}
         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
           {loading ? (
-            <div className="p-12 text-center">
-              <Loader2 className="w-8 h-8 text-blue-600 animate-spin mx-auto mb-2" />
-              <p className="text-sm text-gray-500">Loading lab catalog...</p>
+            <div className="p-4 sm:p-6">
+              <div className="hidden md:block">
+                <TableSkeleton rows={5} cols={6} />
+              </div>
+              <div className="md:hidden">
+                <ListSkeleton rows={4} />
+              </div>
             </div>
           ) : filteredTests.length === 0 ? (
-            <div className="p-12 text-center text-sm text-gray-500">
-              No lab tests found. Click "Add Lab Test" to create your first diagnostic test.
+            <div className="p-10 text-center space-y-2">
+              <FlaskConical className="w-9 h-9 text-gray-300 mx-auto" />
+              <p className="text-sm font-bold text-gray-800">
+                {searchTerm.trim() ? 'No matching lab tests' : 'No lab tests configured'}
+              </p>
+              <p className="text-xs text-gray-500">
+                {searchTerm.trim()
+                  ? 'Try adjusting your search keywords.'
+                  : 'Click "Add Lab Test" to create your first diagnostic test package.'}
+              </p>
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
+            <>
+              {/* Mobile Card View */}
+              <div className="md:hidden divide-y divide-gray-100">
+                {filteredTests.map((test) => (
+                  <div key={test.id} className="p-4 space-y-2.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <p className="font-bold text-gray-900 text-sm">{test.name}</p>
+                        <p className="text-xs text-gray-500">{test.category} • {test.sampleType}</p>
+                      </div>
+                      <span className="font-extrabold text-gray-900 text-sm shrink-0">
+                        Rs. {Number(test.price || 0).toFixed(2)}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500">
+                      <span>Turnaround: {test.turnaroundTime}</span>
+                      <span>
+                        Range:{' '}
+                        {test.refMin !== null && test.refMax !== null
+                          ? `${test.refMin} - ${test.refMax} ${test.units || ''}`
+                          : 'N/A'}
+                      </span>
+                    </div>
+                    <div className="flex justify-end gap-2 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => openEditModal(test)}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 text-xs font-semibold"
+                      >
+                        <Edit3 className="w-3.5 h-3.5" /> Edit
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(test.id)}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 text-xs font-semibold"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" /> Delete
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop Table View */}
+              <div className="hidden md:block overflow-x-auto">
+                <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-gray-50 border-b border-gray-100 text-xs font-semibold text-gray-500 uppercase">
                     <th className="py-3.5 px-4">Test Name</th>
@@ -243,6 +300,7 @@ export default function AdminLabCatalog() {
                 </tbody>
               </table>
             </div>
+            </>
           )}
         </div>
       </div>

@@ -259,7 +259,9 @@ export default function UserLabReports() {
         ) : filteredOrders.length === 0 ? (
           <div className="bg-white rounded-3xl border border-dashed border-slate-300 p-10 text-center space-y-3">
             <FlaskConical className="w-10 h-10 text-slate-300 mx-auto" />
-            <h3 className="text-base font-extrabold text-slate-800">No diagnostic reports found</h3>
+            <h3 className="text-base font-extrabold text-slate-800">
+              {orders.length === 0 ? 'No lab tests ordered' : 'No diagnostic reports found'}
+            </h3>
             <p className="text-xs text-slate-500 max-w-md mx-auto">
               {orders.length === 0
                 ? 'Book a diagnostic blood, urine, or imaging test to view your lab reports here.'

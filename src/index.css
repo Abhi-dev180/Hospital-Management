@@ -34,6 +34,10 @@
   html, body, #root, input, button, select, textarea, optgroup {
     font-family: "Slabo 13px", serif !important;
   }
+  html, body {
+    overflow-x: clip;
+    overscroll-behavior-y: none;
+  }
   body {
     @apply bg-medical-gray text-gray-900 antialiased;
     font-family: "Slabo 13px", serif !important;

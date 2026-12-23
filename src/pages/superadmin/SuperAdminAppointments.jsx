@@ -36,6 +36,7 @@ import {
   BadgePercent
 } from "lucide-react";
 import toast from "react-hot-toast";
+import confirmToast from "../../utils/sweetConfirm";
 import API_URL from "../../config/api";
 import DashboardLayout from "../../components/DashboardLayout";
 import DashboardTabs from "../../components/DashboardTabs";
@@ -313,7 +314,12 @@ export default function SuperAdminAppointments() {
   // ─── Complete ──────────────────────────────────────────────
   const handleComplete = async () => {
     if (!selectedAppt) return;
-    if (!confirm(`Mark "${selectedAppt.patientName}" as Completed?`)) return;
+    const ok = await confirmToast(`Mark "${selectedAppt.patientName}" as Completed?`, {
+      title: "Complete Appointment",
+      confirmText: "Yes, Complete",
+      tone: "success",
+    });
+    if (!ok) return;
     try {
       const res = await fetch(
         `${API_URL}/api/appointments/${selectedAppt.id}/status`,
@@ -336,8 +342,12 @@ export default function SuperAdminAppointments() {
   // ─── Cancel ─────────────────────────────────────────────────
   const handleCancel = async () => {
     if (!selectedAppt) return;
-    if (!confirm(`Cancel appointment for "${selectedAppt.patientName}"?`))
-      return;
+    const ok = await confirmToast(`Cancel appointment for "${selectedAppt.patientName}"?`, {
+      title: "Cancel Appointment",
+      confirmText: "Yes, Cancel",
+      tone: "warning",
+    });
+    if (!ok) return;
     try {
       const res = await fetch(
         `${API_URL}/api/appointments/${selectedAppt.id}/status`,
@@ -360,12 +370,15 @@ export default function SuperAdminAppointments() {
   // ─── Delete ─────────────────────────────────────────────────
   const handleDelete = async () => {
     if (!selectedAppt) return;
-    if (
-      !confirm(
-        `Permanently delete appointment for "${selectedAppt.patientName}"?`,
-      )
-    )
-      return;
+    const ok = await confirmToast(
+      `Permanently delete appointment for "${selectedAppt.patientName}"?`,
+      {
+        title: "Delete Appointment",
+        confirmText: "Yes, Delete",
+        tone: "danger",
+      }
+    );
+    if (!ok) return;
 
     const targetId = selectedAppt.id;
     const targetNum = selectedAppt.appointment_number;
@@ -404,8 +417,12 @@ export default function SuperAdminAppointments() {
 
   // ─── Quick Delete ───────────────────────────────────────────
   const handleQuickDelete = async (appt) => {
-    if (!confirm(`Permanently delete appointment for "${appt.patientName}"?`))
-      return;
+    const ok = await confirmToast(`Permanently delete appointment for "${appt.patientName}"?`, {
+      title: "Delete Appointment",
+      confirmText: "Yes, Delete",
+      tone: "danger",
+    });
+    if (!ok) return;
 
     const targetId = appt.id;
     const targetNum = appt.appointment_number;

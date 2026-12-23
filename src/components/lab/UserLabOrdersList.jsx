@@ -4,6 +4,7 @@ import { FlaskConical, Home, Building2, Clock, FileText, ArrowRight } from 'luci
 import API_URL from '../../config/api';
 import LabStatusTracker from './LabStatusTracker';
 import LabReportPreviewModal from './LabReportPreviewModal';
+import { ListSkeleton } from '../Loader';
 
 export default function UserLabOrdersList() {
   const [orders, setOrders] = useState([]);
@@ -30,8 +31,17 @@ export default function UserLabOrdersList() {
 
   if (loading) {
     return (
-      <div className="bg-white rounded-2xl border border-slate-200/80 p-5 text-xs text-slate-500">
-        Loading your diagnostic lab orders...
+      <div className="bg-white rounded-2xl border border-slate-200/80 p-5 space-y-3">
+        <div className="flex items-center gap-2.5">
+          <div className="h-9 w-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <FlaskConical className="w-4 h-4" />
+          </div>
+          <div>
+            <h3 className="text-sm font-extrabold text-slate-900">My Diagnostic Lab Orders</h3>
+            <p className="text-[11px] text-slate-500">Loading your lab tests...</p>
+          </div>
+        </div>
+        <ListSkeleton rows={3} />
       </div>
     );
   }
@@ -62,9 +72,19 @@ export default function UserLabOrdersList() {
       </div>
 
       {orders.length === 0 ? (
-        <p className="text-xs text-slate-500 py-3 text-center border border-dashed border-slate-200 rounded-xl">
-          No diagnostic lab orders placed yet.
-        </p>
+        <div className="py-6 px-4 text-center border border-dashed border-slate-200 rounded-xl space-y-2">
+          <FlaskConical className="w-7 h-7 text-slate-300 mx-auto" />
+          <p className="text-xs font-bold text-slate-700">No lab tests ordered</p>
+          <p className="text-[11px] text-slate-400">
+            Book diagnostic blood work, urine tests, or imaging from our Lab Catalog.
+          </p>
+          <Link
+            to="/dashboard/services"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold transition"
+          >
+            Book a Lab Test <ArrowRight className="w-3 h-3" />
+          </Link>
+        </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {orders.slice(0, 6).map((order) => (
